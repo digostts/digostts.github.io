@@ -904,6 +904,13 @@ section {
     box-shadow: var(--shadow-md);
 }
 
+.experiencia .academia-container {
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
 .academia-section {
     padding-bottom: 1.5rem;
     margin-bottom: 1.5rem;
@@ -1512,7 +1519,7 @@ section {
 .method-details li { color:var(--gray); font-size:.92rem; padding:.35rem 0 .35rem 1.25rem; position:relative; }
 .method-details li::before { content:'✓'; position:absolute; left:0; color:var(--primary-color); font-weight:800; }
 .skill-card:hover, .method-card:hover, .projeto-card:hover { transform:translateY(-10px); box-shadow:0 24px 44px rgba(0, 116, 80, .18); border-color:rgba(0,152,69,.22); }
-.skills-carousel-controls { margin-bottom:.7rem; }
+.carousel-controls.skills-carousel-controls { justify-content:flex-end; margin-bottom:.7rem; }
 .skills-carousel-controls p { font-size:.92rem; }
 .skills-category:not(.has-carousel-controls) { padding-top: 54px; }
 @media (max-width: 1150px) and (min-width: 769px) { .skills-grid:not(.skills-carousel) { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
