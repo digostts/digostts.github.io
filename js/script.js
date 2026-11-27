@@ -360,3 +360,36 @@ if (btnCurriculo) {
   }, { passive: false });
 })();
 
+// Navegação pelos KPIs da abertura
+window.kpiNavigationReady = true;
+document.querySelectorAll('.kpi-link').forEach(kpi => {
+  const navigate = () => {
+    const action = kpi.dataset.kpiAction;
+
+    if (action === 'experiencia') {
+      document.querySelector('#experiencia')?.scrollIntoView({ behavior: 'auto', block: 'start' });
+      return;
+    }
+
+    if (['predicoes', 'dashboards', 'automacoes'].includes(action)) {
+      document.querySelectorAll('.project-tab').forEach(tab => {
+        const selected = tab.dataset.projectCategory === action;
+        tab.classList.toggle('active', selected);
+        tab.setAttribute('aria-selected', String(selected));
+      });
+      document.querySelectorAll('.project-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.dataset.projectPanel === action);
+      });
+      document.querySelector('#projetos')?.scrollIntoView({ behavior: 'auto', block: 'start' });
+    }
+  };
+
+  kpi.addEventListener('click', navigate);
+  kpi.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      navigate();
+    }
+  });
+});
+
