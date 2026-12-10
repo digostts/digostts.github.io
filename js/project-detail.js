@@ -1,6 +1,8 @@
 const projects = projectData.map(project => [project.id, project.title, project.category, project.summary, project.image, project.tags]);
+const $ = id => document.getElementById(id);
 const hamburger = document.querySelector('.hamburger');
 const navMenu = document.querySelector('.nav-menu');
+
 hamburger?.addEventListener('click', () => {
   navMenu.classList.toggle('active');
   hamburger.setAttribute('aria-expanded', navMenu.classList.contains('active'));
@@ -11,90 +13,187 @@ navMenu?.querySelectorAll('a').forEach(link => link.addEventListener('click', ()
 }));
 
 const id = new URLSearchParams(location.search).get('id');
-const index = Math.max(0, projects.findIndex(p => p[0] === id));
-const p = projects[index];
+const index = projects.findIndex(project => project[0] === id);
+const selectedIndex = index >= 0 ? index : 0;
+const p = projects[selectedIndex];
 const project = projectData.find(item => item.id === p[0]);
-const $ = selector => document.querySelector(selector);
-document.title = `${p[1]} | Rodrigo Santos`;
-$('#caseCategory').textContent = p[2];
-$('#caseTitle').textContent = p[1];
-$('#caseSummary').textContent = p[3];
-$('#caseImage').src = p[4];
-$('#caseImage').alt = `Visão geral: ${p[1]}`;
-$('#caseTags').innerHTML = p[5].map(tag => `<span class="tag">${tag}</span>`).join('');
 
 const caseDetails = {
   'obitos-predicao': {
-    overview: 'Protótipo de pipeline analítico que parte de uma série mensal inteiramente sintética, valida os registros, separa uma janela temporal de teste e ajusta uma tendência linear para gerar uma projeção exploratória de curto prazo. O fluxo foi documentado para demonstrar como as etapas poderiam ser organizadas no Alteryx; a implementação executável desta versão beta está em Python.',
-    goal: 'Demonstrar um processo reproduzível de preparação e análise de uma série mensal fictícia, com validação temporal simples e projeção de três meses. O objetivo é explorar a lógica analítica, não produzir estimativas epidemiológicas.',
-    indicators: ['36 observações mensais sintéticas na base de demonstração', 'MAE calculado em uma janela temporal de seis meses reservada para teste', 'Projeção exploratória dos três meses seguintes'],
-    flow: ['Leitura e validação de datas e contagens não negativas', 'Criação de índice temporal e separação treino/teste sem embaralhar a série', 'Ajuste de tendência linear e cálculo do erro absoluto médio', 'Geração de projeções e exportação de CSV e gráfico'],
-    challenges: 'Manter a ordem temporal na avaliação, evitar vazamento de informação entre treino e teste e comunicar as limitações de uma tendência linear aplicada a uma série que pode apresentar sazonalidade e mudanças estruturais.',
-    insights: 'A série e o gráfico permitem visualizar a diferença entre histórico e tendência projetada. O MAE fornece uma referência inicial de erro no período reservado, mas não comprova capacidade preditiva para outros contextos.',
-    kpis: [['36','meses sintéticos'],['6','meses de teste'],['3','meses projetados']]
+    status: 'Beta 01 · Pipeline exploratório',
+    dataBadge: 'Série 100% sintética',
+    overviewHeading: 'Da série histórica à projeção exploratória',
+    imageCaption: 'Representação ilustrativa do pipeline: histórico sintético, validação temporal e horizonte projetado. Os traçados não representam dados reais.',
+    overview: 'Este projeto demonstra um pipeline analítico para estudar a evolução mensal de uma contagem fictícia. A implementação valida a base, preserva a ordem cronológica, separa os últimos seis meses para avaliação e ajusta uma tendência linear sobre o período anterior. Ao final, gera uma projeção exploratória para três meses e exporta os resultados em CSV e gráfico. O repositório também documenta como o fluxo poderia ser organizado no Alteryx; nesta versão beta, o processamento executável está implementado em Python.',
+    goal: 'Construir uma demonstração reproduzível de preparação e análise de série temporal, mostrando como transformar registros mensais em uma leitura de tendência e em uma projeção de curto prazo. O foco está no desenho do processo analítico e na validação básica, não na produção de estimativas epidemiológicas.',
+    kpis: [['36', 'meses artificiais'], ['6', 'meses reservados para teste'], ['3', 'meses projetados']],
+    indicators: [
+      '36 observações mensais fictícias, de janeiro de 2023 a dezembro de 2025.',
+      '30 observações utilizadas no ajuste da tendência e seis mantidas fora do treino para avaliação temporal.',
+      'Erro absoluto médio (MAE) calculado sobre a janela de teste, sem embaralhar a série.',
+      'Projeção linear dos três meses imediatamente posteriores ao último registro.'
+    ],
+    flow: [
+      'Leitura do CSV, conversão das datas e ordenação cronológica dos registros.',
+      'Validação de campos obrigatórios e de contagens não negativas.',
+      'Criação de índice temporal, separação treino/teste e ajuste de regressão linear simples.',
+      'Cálculo do MAE, geração do horizonte de três meses e exportação de tabela e gráfico.'
+    ],
+    challenges: 'O principal cuidado é respeitar a dimensão temporal: observações futuras não podem participar do ajuste usado para avaliar o passado. Outra decisão importante é manter o modelo simples e explicar que uma tendência linear pode não representar sazonalidade, mudanças de perfil, sub-registro ou alterações de contexto.',
+    insights: 'O protótipo demonstra o encadeamento entre preparação, validação e projeção. A janela de teste permite observar o erro em um trecho não utilizado no ajuste, enquanto a visualização ajuda a separar a série observada da continuação estimada. O resultado serve como exercício de análise, não como previsão oficial.',
+    technologies: ['Python 3.10+', 'Pandas para leitura e preparação da série', 'NumPy para ajuste linear e operações numéricas', 'Matplotlib para visualização', 'Alteryx: documentação conceitual de workflow, sem arquivo .yxmd executável nesta versão'],
+    deliverables: ['data/dados_sinteticos.csv: série mensal fictícia', 'src/main.py: pipeline executável', 'outputs/previsao_obitos.csv: projeção dos três meses', 'outputs/tendencia_obitos.png: gráfico de histórico e projeção', 'docs/fluxo-alteryx.md: roteiro conceitual das etapas no Alteryx'],
+    dataDescription: 'A base foi criada artificialmente para este portfólio e contém apenas mês de referência e uma contagem fictícia. Não utiliza dados de empresa, secretaria, unidade, município, pessoa ou qualquer sistema institucional. Os valores não representam estatísticas oficiais.',
+    limitations: 'A abordagem usa uma regressão linear univariada e um único recorte de validação. Não considera sazonalidade, população, estrutura etária, variáveis externas, mudanças de definição ou incerteza estatística. O MAE calculado é apenas uma referência didática para esta série sintética.',
+    nextSteps: [
+      'Comparar a tendência linear com média móvel e modelos sazonais simples.',
+      'Avaliar o desempenho em mais de uma janela temporal de validação.',
+      'Adicionar intervalos de incerteza e diagnóstico dos resíduos.',
+      'Implementar e validar um workflow Alteryx executável em uma etapa futura.'
+    ],
+    disclaimer: 'Aviso: projeto demonstrativo com dados sintéticos. Não é sistema de vigilância epidemiológica, não produz estimativas oficiais e não deve ser utilizado para decisões clínicas ou de gestão em saúde.'
   },
   'previsao-gasto-empresa': {
-    overview: 'Protótipo de análise orçamentária que consolida valores fictícios por mês, compara uma tendência linear com um período reservado para teste e constrói três trajetórias de sensibilidade. Todas as categorias e cifras são artificiais e não refletem plano de contas, fornecedor ou orçamento de qualquer organização.',
-    goal: 'Demonstrar como despesas mensais sintéticas podem ser consolidadas em uma série temporal e utilizadas em um exercício simples de projeção e análise de cenários para planejamento.',
-    indicators: ['36 meses de registros sintéticos distribuídos em quatro categorias', 'MAE calculado nos seis meses finais reservados para teste', 'Cenários de sensibilidade de -5%, central e +5%'],
-    flow: ['Validação de datas, categorias e valores não negativos', 'Consolidação das despesas por mês', 'Separação temporal de treino e teste e ajuste linear', 'Geração de cenários de sensibilidade e exportação dos resultados'],
-    challenges: 'Distinguir variações recorrentes de oscilações pontuais e deixar explícito que a faixa de ±5% foi definida como hipótese didática, não como intervalo de confiança estatístico.',
-    insights: 'A consolidação mensal facilita a leitura da trajetória geral e a comparação entre cenários. Em uma aplicação real, seria necessário tratar sazonalidade, eventos não recorrentes, mudanças de escopo e regras contábeis.',
-    kpis: [['36','meses sintéticos'],['4','categorias fictícias'],['±5%','faixa ilustrativa']]
+    status: 'Beta 01 · Planejamento orçamentário',
+    dataBadge: 'Cenário financeiro fictício',
+    overviewHeading: 'Consolidação de despesas e cenários',
+    imageCaption: 'Visualização conceitual da consolidação mensal e da faixa de cenários. Categorias e valores são inteiramente fictícios.',
+    overview: 'Este protótipo organiza lançamentos sintéticos em uma série mensal consolidada e aplica uma tendência linear para estimar os três meses seguintes. Antes do ajuste, os seis meses finais são reservados para uma avaliação temporal simples. A projeção central é acompanhada de duas trajetórias de sensibilidade, construídas com variação fixa de -5% e +5%, para ilustrar como hipóteses diferentes alteram o planejamento.',
+    goal: 'Demonstrar uma etapa inicial de análise orçamentária: transformar registros fictícios por categoria em uma visão mensal, avaliar uma tendência de curto prazo e apresentar cenários que facilitem a discussão de planejamento. O protótipo não reproduz plano de contas, orçamento ou estrutura de uma empresa real.',
+    kpis: [['36', 'meses de histórico fictício'], ['4', 'categorias demonstrativas'], ['±5%', 'sensibilidade ilustrativa']],
+    indicators: [
+      '144 lançamentos sintéticos distribuídos ao longo de 36 meses e quatro categorias genéricas.',
+      'Consolidação mensal do valor total, independentemente da categoria.',
+      'MAE calculado sobre os seis meses finais reservados para teste.',
+      'Três meses projetados em cenário conservador, central e cenário alto, com variação de 5%.'
+    ],
+    flow: [
+      'Leitura da base e validação de mês, categoria e valores não negativos.',
+      'Agrupamento dos lançamentos por mês para formar a série mensal consolidada.',
+      'Separação cronológica entre treino e teste e ajuste de tendência linear.',
+      'Geração da projeção central e aplicação de fatores de sensibilidade de 0,95 e 1,05.'
+    ],
+    challenges: 'O desafio é distinguir o comportamento geral da série de oscilações pontuais e deixar claras as hipóteses usadas para simular cenários. A faixa de ±5% foi escolhida como parâmetro didático, e não foi estimada a partir de uma distribuição de erros ou de um intervalo de confiança.',
+    insights: 'A consolidação facilita uma leitura executiva da trajetória total, enquanto os cenários tornam visível o efeito de pequenas variações sobre os valores projetados. Em uma aplicação real, seria importante separar despesas recorrentes e extraordinárias, considerar inflação, calendário orçamentário e mudanças operacionais.',
+    technologies: ['Python 3.10+', 'Pandas para validação, agrupamento e consolidação mensal', 'NumPy para regressão linear e cálculo dos cenários', 'Matplotlib para comparação entre histórico e projeção'],
+    deliverables: ['data/gastos_sinteticos.csv: lançamentos mensais fictícios por categoria', 'src/main.py: consolidação, validação e projeção', 'outputs/previsao_gastos.csv: cenários mensais exportados', 'outputs/previsao_gastos.png: gráfico da série e da faixa de sensibilidade', 'docs/metodologia.md: premissas e etapas do cálculo'],
+    dataDescription: 'A base é inteiramente artificial e contém quatro categorias genéricas: operacional, tecnologia, administrativo e logística. Os valores são unidades monetárias ilustrativas, sem vínculo com receita, despesa, centro de custo, fornecedor, contrato ou orçamento de qualquer organização.',
+    limitations: 'O modelo assume tendência linear e não trata sazonalidade, inflação, alterações de volume, eventos extraordinários ou dependências entre categorias. A variação de ±5% é uma hipótese fixa de sensibilidade, não um intervalo estatístico nem uma medida de confiança da previsão.',
+    nextSteps: [
+      'Separar despesas recorrentes, sazonais e não recorrentes.',
+      'Comparar a tendência linear com médias móveis e métodos sazonais.',
+      'Permitir que os parâmetros dos cenários sejam configurados pelo usuário.',
+      'Adicionar métricas de erro por categoria e análise de desvios.'
+    ],
+    disclaimer: 'Aviso: protótipo educacional com dados financeiros sintéticos. Os resultados não representam orçamento real, não substituem análise financeira e não devem ser tratados como previsão oficial.'
   },
   'previsao-valor-acao': {
-    overview: 'Protótipo quantitativo que utiliza uma série de preços inteiramente sintética para calcular retornos diários, média móvel e volatilidade. A partir dessas estatísticas, simula três trajetórias hipotéticas para vinte pregões, sem representar uma ação ou cotação real.',
-    goal: 'Explorar de forma transparente o cálculo de retornos e a construção de cenários de sensibilidade para uma série fictícia, documentando hipóteses e limites de interpretação.',
-    indicators: ['90 observações sintéticas em dias úteis', 'Média móvel calculada em janela de dez observações', 'Três cenários simulados ao longo de vinte períodos'],
-    flow: ['Leitura e validação de datas e preços positivos', 'Cálculo dos retornos percentuais e da média móvel', 'Estimativa da média e do desvio-padrão dos retornos', 'Composição das trajetórias conservadora, central e otimista'],
-    challenges: 'Evitar confundir trajetórias hipotéticas com previsão de preço. O comportamento de mercado pode mudar e retornos históricos, mesmo quando reais, não garantem resultados futuros.',
-    insights: 'A distância entre as trajetórias evidencia a sensibilidade da simulação à volatilidade estimada. A abordagem é intencionalmente simples e serve como ponto de partida para estudar risco e séries temporais.',
-    kpis: [['90','pregões sintéticos'],['10','períodos na média móvel'],['20','períodos simulados']]
+    status: 'Beta 01 · Simulação quantitativa',
+    dataBadge: 'Ativo e preços fictícios',
+    overviewHeading: 'Retornos, volatilidade e trajetórias hipotéticas',
+    imageCaption: 'Simulação de três trajetórias derivadas de estatísticas de uma série fictícia. As linhas não são cotações nem previsões de mercado.',
+    overview: 'Este protótipo explora o comportamento de uma série sintética de preços. O pipeline calcula retornos percentuais diários, média móvel de dez observações, retorno médio e desvio-padrão amostral. Com essas estatísticas, constrói três trajetórias compostas para vinte pregões: conservadora, central e otimista. A proposta é demonstrar conceitos quantitativos de forma transparente, sem utilizar ticker ou cotação real.',
+    goal: 'Demonstrar o cálculo de retornos e volatilidade e utilizar essas medidas para construir cenários hipotéticos. O foco está na interpretação da sensibilidade das trajetórias e na documentação das premissas, não em estimar o preço futuro de uma ação negociada no mercado.',
+    kpis: [['90', 'observações sintéticas'], ['10', 'períodos na média móvel'], ['20', 'pregões simulados']],
+    indicators: [
+      '90 observações em dias úteis, com preços de fechamento gerados artificialmente.',
+      'Retornos percentuais calculados entre observações consecutivas.',
+      'Média móvel de dez observações para suavização visual da série.',
+      'Média e desvio-padrão amostral dos retornos usados para compor três trajetórias de vinte períodos.'
+    ],
+    flow: [
+      'Leitura da série e validação de datas e preços positivos.',
+      'Cálculo dos retornos percentuais e da média móvel de dez períodos.',
+      'Estimativa da média e do desvio-padrão amostral dos retornos diários.',
+      'Composição dos cenários por capitalização diária e exportação do comparativo.'
+    ],
+    challenges: 'É essencial diferenciar uma simulação de sensibilidade de uma previsão probabilística. As trajetórias dependem diretamente da média e da volatilidade observadas na série sintética e supõem que essas estatísticas permaneçam constantes durante o horizonte simulado.',
+    insights: 'A distância entre as três trajetórias evidencia como a volatilidade altera o resultado de uma capitalização composta. A simulação também oferece uma base didática para discutir retorno, risco, janelas móveis e a fragilidade de extrapolações baseadas apenas no comportamento passado.',
+    technologies: ['Python 3.10+', 'Pandas para manipulação de séries e cálculo de retornos', 'NumPy para estatísticas e composição das trajetórias', 'Matplotlib para visualização comparativa'],
+    deliverables: ['data/ativo_sintetico.csv: série fictícia de preços', 'src/main.py: cálculo de retornos, volatilidade e cenários', 'outputs/cenarios_ativo.csv: trajetórias para vinte pregões', 'outputs/cenarios_ativo.png: gráfico comparativo do histórico e dos cenários', 'docs/metodologia.md: premissas da simulação'],
+    dataDescription: 'A série foi gerada artificialmente para o protótipo. Não representa ativo listado, empresa, ticker, bolsa, cotação ou intervalo histórico real. Nenhuma fonte de mercado ou informação empresarial é utilizada.',
+    limitations: 'O cálculo utiliza média e desvio-padrão históricos como parâmetros constantes e não incorpora correlação, eventos de mercado, custos, liquidez, dividendos, mudanças de regime ou caudas extremas. Os três cenários não são intervalos de confiança nem probabilidades de ocorrência.',
+    nextSteps: [
+      'Comparar a simulação com métodos alternativos de séries temporais.',
+      'Avaliar volatilidade em janelas móveis e em diferentes horizontes.',
+      'Adicionar métricas descritivas de risco e análise de drawdown.',
+      'Testar choques hipotéticos e comparar seus efeitos nas trajetórias.'
+    ],
+    disclaimer: 'Aviso: projeto estritamente educacional e quantitativo. Não constitui recomendação de compra ou venda, análise de ativo real ou aconselhamento financeiro.'
   }
 };
-const detail = caseDetails[id];
-const predictive = p[2] === 'Predição';
-const automation = p[2] === 'Automação';
-const genericValues = predictive ? [['Tendência','Previsão'],['Variáveis','Análise'],['Cenários','Simulação']] : automation ? [['Etapas','Automatizadas'],['Tempo','Otimizado'],['Processo','Padronizado']] : [['Dados','Consolidados'],['Indicadores','Monitorados'],['Decisões','Apoiadas']];
-const values = detail ? detail.kpis : genericValues;
-['One','Two','Three'].forEach((n,i) => {
-  $(`#kpi${n}`).textContent = values[i][0];
-  $(`#kpi${n}Label`).textContent = values[i][1];
-});
-$('#caseOverview').textContent = detail?.overview || 'O case reúne dados e contexto operacional em uma experiência clara, permitindo que a equipe acompanhe prioridades e atue com mais confiança.';
-$('#caseGoal').textContent = detail?.goal || `Disponibilizar uma solução confiável e objetiva para transformar dados em informações acionáveis no contexto de ${p[1]}.`;
-const indicatorsByProject = {
-  carnaval: ['Atendimentos por período e local', 'Perfil dos atendimentos realizados', 'Ocorrências para priorização operacional'],
-  tuberculose: ['Casos acompanhados por período', 'Ações de busca ativa realizadas', 'Distribuição por território e perfil'],
-  'saude-coletiva': ['Evolução dos indicadores epidemiológicos', 'Recortes por período e território', 'Tendências para apoio à gestão'],
-  'planejamento-recursos': ['Pessoas planejadas, alocadas e efetivas', 'Capacidade disponível por projeto', 'Demanda e distribuição de recursos'],
-  'pmo-dados': ['Projetos por status e prioridade', 'Entregas realizadas por período', 'Performance da equipe de desenvolvimento'],
-  zapflow: ['Mensagens processadas por campanha', 'Status dos envios realizados', 'Tempo economizado na operação'],
-  horacerta: ['Horas trabalhadas e compensadas', 'Saldo do banco de horas', 'Simulações por período'],
-  flowproject: ['Demandas por status e prioridade', 'Entregas por projeto e período', 'Distribuição das atividades da equipe'],
-  'governanca-acesso': ['Solicitações por status', 'Perfis e permissões concedidos', 'Pendências de aprovação'],
-  'preenchimento-formularios': ['Formulários processados por lote', 'Registros concluídos e pendentes', 'Exceções identificadas no fluxo'],
-  'disparo-email-massa': ['E-mails enviados por campanha', 'Status de entrega e falhas', 'Volume processado por período']
-};
-const indicators = detail?.indicators || indicatorsByProject[id] || ['Evolução dos indicadores-chave', 'Recortes por período e perfil', 'Alertas para priorização de ações'];
-$('#caseIndicators').innerHTML = indicators.map(item => `<li>${item}</li>`).join('');
-const defaultFlow = ['Entendimento do contexto e das perguntas de negócio','Mapeamento, tratamento e validação das fontes de dados','Construção da solução e dos indicadores prioritários','Validação com usuários e refinamento da experiência'];
-$('#caseFlow').innerHTML = (detail?.flow || defaultFlow).map(item => `<li>${item}</li>`).join('');
-$('#caseChallenges').textContent = detail?.challenges || (automation ? 'Padronizar regras e exceções do processo sem perder rastreabilidade, preservando uma experiência simples para o usuário.' : predictive ? 'Equilibrar a qualidade dos dados, a interpretação das variáveis e a comunicação responsável das projeções.' : 'Consolidar dados de diferentes origens e traduzir necessidades operacionais em indicadores fáceis de acompanhar.');
-$('#caseInsights').textContent = detail?.insights || (predictive ? 'A leitura de tendências e cenários torna a conversa de planejamento mais antecipatória e orientada por evidências.' : automation ? 'A automação reduz atividades repetitivas, aumenta a consistência e libera tempo para análise e decisão.' : 'Uma visão centralizada facilita a identificação de prioridades, desvios e oportunidades de melhoria.');
 
-if (project?.repository) {
+const detail = caseDetails[id];
+const isCaseStudy = Boolean(detail);
+
+document.title = p[1] + ' | Rodrigo Santos';
+$('caseCategory').textContent = p[2];
+$('caseTitle').textContent = p[1];
+$('caseSummary').textContent = p[3];
+$('caseImage').src = p[4];
+$('caseImage').alt = detail ? detail.imageCaption : 'Ilustração do projeto ' + p[1];
+$('caseTags').innerHTML = p[5].map(tag => '<span class="tag">' + tag + '</span>').join('');
+
+const defaultDetail = {
+  status: 'Estudo de caso',
+  dataBadge: 'Projeto de portfólio',
+  overviewHeading: 'Uma solução orientada por dados',
+  imageCaption: 'Visão ilustrativa do projeto.',
+  overview: 'O case reúne dados e contexto operacional em uma experiência clara, permitindo que a equipe acompanhe prioridades e atue com mais confiança.',
+  goal: 'Disponibilizar uma solução objetiva para transformar dados em informações acionáveis no contexto de ' + p[1] + '.',
+  kpis: [['Dados', 'consolidados'], ['Indicadores', 'monitorados'], ['Decisões', 'apoiadas']],
+  indicators: ['Evolução dos indicadores-chave', 'Recortes por período e perfil', 'Informações para priorização de ações'],
+  flow: ['Entendimento do contexto e das perguntas de negócio', 'Mapeamento, tratamento e validação das fontes de dados', 'Construção da solução e dos indicadores prioritários', 'Validação e refinamento da experiência'],
+  challenges: 'Consolidar dados de diferentes origens e traduzir necessidades operacionais em indicadores fáceis de acompanhar.',
+  insights: 'Uma visão centralizada facilita a identificação de prioridades, desvios e oportunidades de melhoria.',
+  technologies: p[5],
+  deliverables: ['Detalhes e materiais disponíveis no repositório do projeto.'],
+  dataDescription: 'Consulte a documentação do projeto para conhecer as fontes e o escopo dos dados.',
+  limitations: 'Os resultados devem ser interpretados de acordo com o escopo e as regras documentadas no projeto.',
+  nextSteps: ['Evoluir a documentação', 'Ampliar validações e testes'],
+  disclaimer: ''
+};
+const d = detail || defaultDetail;
+
+$('caseStatus').textContent = d.status;
+$('caseDataBadge').textContent = d.dataBadge;
+$('caseOverviewHeading').textContent = d.overviewHeading;
+$('caseImageCaption').textContent = d.imageCaption;
+$('caseOverview').textContent = d.overview;
+$('caseGoal').textContent = d.goal;
+$('caseChallenges').textContent = d.challenges;
+$('caseInsights').textContent = d.insights;
+$('caseDataDescription').textContent = d.dataDescription;
+$('caseLimitations').textContent = d.limitations;
+$('caseDisclaimer').textContent = d.disclaimer || '';
+$('caseDisclaimer').hidden = !d.disclaimer;
+
+['One', 'Two', 'Three'].forEach((suffix, i) => {
+  $('kpi' + suffix).textContent = d.kpis[i][0];
+  $('kpi' + suffix + 'Label').textContent = d.kpis[i][1];
+});
+
+const fillList = (elementId, items) => {
+  $(elementId).innerHTML = items.map(item => '<li>' + item + '</li>').join('');
+};
+fillList('caseIndicators', d.indicators);
+fillList('caseFlow', d.flow);
+fillList('caseTechStack', d.technologies);
+fillList('caseDeliverables', d.deliverables);
+fillList('caseNextSteps', d.nextSteps);
+
+if (project && project.repository) {
   const link = document.createElement('a');
   link.href = project.repository;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
-  link.className = 'tag';
-  link.textContent = 'Ver código no GitHub';
-  $('#caseTags').append(link);
+  link.className = 'case-repo-button';
+  link.innerHTML = '<i class="fab fa-github"></i><span>Explorar código e documentação</span><i class="fas fa-arrow-up-right-from-square"></i>';
+  $('caseActions').append(link);
 }
 
-const linkFor = i => `projeto.html?id=${projects[(i + projects.length) % projects.length][0]}`;
-$('#previousProject').href = linkFor(index-1);
-$('#previousProject').querySelector('span').textContent = projects[(index-1+projects.length)%projects.length][1];
-$('#nextProject').href = linkFor(index+1);
-$('#nextProject').querySelector('span').textContent = projects[(index+1)%projects.length][1];
+const linkFor = position => 'projeto.html?id=' + projects[(position + projects.length) % projects.length][0];
+$('previousProject').href = linkFor(selectedIndex - 1);
+$('previousProject').querySelector('span').textContent = projects[(selectedIndex - 1 + projects.length) % projects.length][1];
+$('nextProject').href = linkFor(selectedIndex + 1);
+$('nextProject').querySelector('span').textContent = projects[(selectedIndex + 1) % projects.length][1];
