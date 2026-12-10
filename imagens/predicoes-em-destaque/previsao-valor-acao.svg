@@ -1,21 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Simulação quantitativa de cenários para ativos</title>
+  <desc id="desc">Gráfico conceitual com histórico sintético e três trajetórias simuladas: conservadora, central e otimista.</desc>
   <defs>
-    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
-      <stop offset="0%" stop-color="#009845"/>
-      <stop offset="55%" stop-color="#0B6CA7"/>
-      <stop offset="100%" stop-color="#00A3E0"/>
-    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111d43"/><stop offset="1" stop-color="#273c75"/></linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#202f5d"/><stop offset="1" stop-color="#18264d"/></linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b5ec72" stop-opacity=".22"/><stop offset="1" stop-color="#b5ec72" stop-opacity=".02"/></linearGradient>
   </defs>
   <rect width="1200" height="800" fill="url(#bg)"/>
-  <rect x="70" y="70" width="1060" height="660" rx="28" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.40)"/>
-  <rect x="150" y="150" width="420" height="28" rx="14" fill="rgba(255,255,255,0.30)"/>
-  <rect x="150" y="210" width="310" height="18" rx="9" fill="rgba(255,255,255,0.18)"/>
-  <rect x="150" y="255" width="250" height="18" rx="9" fill="rgba(255,255,255,0.14)"/>
-  <rect x="150" y="330" width="230" height="220" rx="20" fill="rgba(255,255,255,0.12)"/>
-  <rect x="430" y="330" width="200" height="220" rx="20" fill="rgba(255,255,255,0.10)"/>
-  <rect x="680" y="330" width="260" height="220" rx="20" fill="rgba(255,255,255,0.10)"/>
-  <rect x="150" y="580" width="790" height="90" rx="18" fill="rgba(255,255,255,0.10)"/>
-  <text x="150" y="110" fill="white" font-size="28" font-family="Segoe UI, Arial" font-weight="700">PORTFÓLIO</text>
-  <text x="150" y="650" fill="white" font-size="52" font-family="Segoe UI, Arial" font-weight="700">Previsão de Valor de Ação</text>
-  <text x="150" y="690" fill="rgba(255,255,255,0.82)" font-size="24" font-family="Segoe UI, Arial">imagem simulada - substitua futuramente</text>
+  <circle cx="1100" cy="100" r="280" fill="#8b9cff" opacity=".08"/>
+  <circle cx="40" cy="760" r="250" fill="#61d5d0" opacity=".06"/>
+  <rect x="64" y="54" width="1072" height="692" rx="28" fill="#121d3a" stroke="#7386c5" stroke-opacity=".45"/>
+  <text x="108" y="116" fill="#aebcff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="3">DATA SCIENCE / ANÁLISE QUANTITATIVA</text>
+  <text x="108" y="168" fill="#f5f7ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="39" font-weight="700">Cenários para Ativos</text>
+  <text x="108" y="205" fill="#c0cbed" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19">Retorno, volatilidade e trajetórias hipotéticas</text>
+  <rect x="108" y="246" width="984" height="422" rx="18" fill="url(#panel)" stroke="#7788bb" stroke-opacity=".5"/>
+  <text x="146" y="292" fill="#eef1ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="700">SIMULAÇÃO DE TRAJETÓRIAS</text>
+  <g font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14">
+    <path d="M705 276H729" stroke="#65d9d2" stroke-width="4"/><text x="738" y="281" fill="#cbd7f5">Histórico</text>
+    <path d="M840 276H864" stroke="#ff9d9a" stroke-width="4"/><text x="873" y="281" fill="#cbd7f5">Conservador</text>
+    <path d="M1000 276H1024" stroke="#b5ec72" stroke-width="4"/><text x="1033" y="281" fill="#cbd7f5">Central</text>
+  </g>
+  <g stroke="#a9b8df" stroke-opacity=".17">
+    <path d="M148 356H1050M148 420H1050M148 484H1050M148 548H1050M148 612H1050"/>
+    <path d="M148 330V612M328 330V612M508 330V612M688 330V612M868 330V612M1048 330V612"/>
+  </g>
+  <path d="M148 520 L188 497 L228 512 L268 473 L308 486 L348 454 L388 465 L428 438 L468 451 L508 414 L548 431 L588 393 L628 407 L668 378 L708 390 L748 359 L788 373 L828 349 L868 362 L908 335 L948 348 L988 326 L1028 338 L1028 612 L148 612Z" fill="#65d9d2" opacity=".09"/>
+  <path d="M148 520 L188 497 L228 512 L268 473 L308 486 L348 454 L388 465 L428 438 L468 451 L508 414 L548 431 L588 393 L628 407 L668 378 L708 390 L748 359 L788 373 L828 349 L868 362 L908 335 L948 348 L988 326" fill="none" stroke="#65d9d2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M988 326 C1010 355 1030 393 1068 430" fill="none" stroke="#ff9d9a" stroke-width="5" stroke-dasharray="9 9" stroke-linecap="round"/>
+  <path d="M988 326 C1015 300 1035 276 1068 248" fill="none" stroke="#b5ec72" stroke-width="5" stroke-dasharray="9 9" stroke-linecap="round"/>
+  <path d="M988 326 C1015 326 1035 324 1068 318" fill="none" stroke="#aab8ff" stroke-width="5" stroke-dasharray="9 9" stroke-linecap="round"/>
+  <path d="M988 326V612" stroke="#c7d0f4" stroke-opacity=".4" stroke-dasharray="5 7"/>
+  <g fill="#65d9d2"><circle cx="268" cy="473" r="6"/><circle cx="428" cy="438" r="6"/><circle cx="588" cy="393" r="6"/><circle cx="748" cy="359" r="6"/><circle cx="988" cy="326" r="7"/></g>
+  <text x="148" y="642" fill="#aebde0" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14">HISTÓRICO SINTÉTICO</text>
+  <text x="900" y="642" fill="#aebde0" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14">20 PREGÕES</text>
+  <rect x="108" y="690" width="984" height="1" fill="#8e9bc9" opacity=".35"/>
+  <text x="108" y="720" fill="#cad3ef" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15">90 OBSERVAÇÕES  •  RETORNO E VOLATILIDADE  •  3 CENÁRIOS HIPOTÉTICOS</text>
 </svg>
