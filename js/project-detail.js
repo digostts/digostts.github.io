@@ -120,7 +120,7 @@ const caseDetails = {
       'Testar choques hipotéticos e comparar seus efeitos nas trajetórias.'
     ],
     disclaimer: 'Aviso: projeto estritamente educacional e quantitativo. Não constitui recomendação de compra ou venda, análise de ativo real ou aconselhamento financeiro.'
-  }
+  },
   'zapflow': {
     status: 'Beta · Automação de comunicação',
     dataBadge: 'Fluxo baseado em planilha',
