@@ -1,21 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Predição de óbitos, pipeline de série temporal</title>
+  <desc id="desc">Painel ilustrativo com série histórica sintética, período de validação e três pontos de projeção.</desc>
   <defs>
-    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
-      <stop offset="0%" stop-color="#009845"/>
-      <stop offset="55%" stop-color="#0B6CA7"/>
-      <stop offset="100%" stop-color="#00A3E0"/>
-    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071d35"/><stop offset="1" stop-color="#075e68"/></linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#163d54"/><stop offset="1" stop-color="#102d43"/></linearGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#39d8bd" stop-opacity=".32"/><stop offset="1" stop-color="#39d8bd" stop-opacity="0"/></linearGradient>
   </defs>
   <rect width="1200" height="800" fill="url(#bg)"/>
-  <rect x="70" y="70" width="1060" height="660" rx="28" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.40)"/>
-  <rect x="150" y="150" width="420" height="28" rx="14" fill="rgba(255,255,255,0.30)"/>
-  <rect x="150" y="210" width="310" height="18" rx="9" fill="rgba(255,255,255,0.18)"/>
-  <rect x="150" y="255" width="250" height="18" rx="9" fill="rgba(255,255,255,0.14)"/>
-  <rect x="150" y="330" width="230" height="220" rx="20" fill="rgba(255,255,255,0.12)"/>
-  <rect x="430" y="330" width="200" height="220" rx="20" fill="rgba(255,255,255,0.10)"/>
-  <rect x="680" y="330" width="260" height="220" rx="20" fill="rgba(255,255,255,0.10)"/>
-  <rect x="150" y="580" width="790" height="90" rx="18" fill="rgba(255,255,255,0.10)"/>
-  <text x="150" y="110" fill="white" font-size="28" font-family="Segoe UI, Arial" font-weight="700">PORTFÓLIO</text>
-  <text x="150" y="650" fill="white" font-size="52" font-family="Segoe UI, Arial" font-weight="700">Óbitos com Predição</text>
-  <text x="150" y="690" fill="rgba(255,255,255,0.82)" font-size="24" font-family="Segoe UI, Arial">imagem simulada - substitua futuramente</text>
+  <circle cx="1080" cy="80" r="280" fill="#20bfa8" opacity=".08"/>
+  <circle cx="80" cy="750" r="220" fill="#42a5f5" opacity=".08"/>
+  <rect x="64" y="54" width="1072" height="692" rx="28" fill="#071b2c" stroke="#4b8790" stroke-opacity=".45"/>
+  <text x="108" y="116" fill="#67e6d0" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="3">DATA SCIENCE / SÉRIES TEMPORAIS</text>
+  <text x="108" y="168" fill="#f4fbff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="39" font-weight="700">Predição de Óbitos</text>
+  <text x="108" y="205" fill="#a9c7d5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19">Pipeline exploratório com dados inteiramente sintéticos</text>
+  <rect x="108" y="246" width="984" height="422" rx="18" fill="url(#panel)" stroke="#52788a" stroke-opacity=".55"/>
+  <text x="146" y="292" fill="#e8f6fb" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="700">EVOLUÇÃO MENSAL</text>
+  <rect x="790" y="268" width="16" height="8" rx="4" fill="#38d9bd"/><text x="816" y="278" fill="#b8d2dc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14">Histórico</text>
+  <rect x="925" y="268" width="16" height="8" rx="4" fill="#ffd166"/><text x="951" y="278" fill="#b8d2dc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14">Projeção</text>
+  <g stroke="#9cb6c5" stroke-opacity=".16" stroke-width="1">
+    <path d="M148 344H1050M148 412H1050M148 480H1050M148 548H1050M148 616H1050"/>
+    <path d="M148 326V616M328 326V616M508 326V616M688 326V616M868 326V616M1048 326V616"/>
+  </g>
+  <path d="M148 532 L190 515 L232 520 L274 486 L316 500 L358 472 L400 484 L442 451 L484 466 L526 425 L568 438 L610 414 L652 429 L694 391 L736 405 L778 369 L820 383 L862 354 L904 368 L946 337 L988 352 L1030 330 L1030 616 L148 616Z" fill="url(#area)"/>
+  <path d="M148 532 L190 515 L232 520 L274 486 L316 500 L358 472 L400 484 L442 451 L484 466 L526 425 L568 438 L610 414 L652 429 L694 391 L736 405 L778 369 L820 383 L862 354 L904 368 L946 337" fill="none" stroke="#38d9bd" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M946 337 L988 320 L1030 303 L1068 286" fill="none" stroke="#ffd166" stroke-width="5" stroke-dasharray="10 10" stroke-linecap="round"/>
+  <path d="M946 337V616" stroke="#ffd166" stroke-opacity=".5" stroke-dasharray="5 7"/>
+  <g fill="#38d9bd" stroke="#0f3147" stroke-width="4"><circle cx="274" cy="486" r="7"/><circle cx="442" cy="451" r="7"/><circle cx="610" cy="414" r="7"/><circle cx="778" cy="369" r="7"/><circle cx="946" cy="337" r="7"/></g>
+  <g fill="#ffd166" stroke="#0f3147" stroke-width="4"><circle cx="988" cy="320" r="7"/><circle cx="1030" cy="303" r="7"/><circle cx="1068" cy="286" r="7"/></g>
+  <text x="148" y="644" fill="#90adbc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14">SÉRIE HISTÓRICA</text>
+  <text x="742" y="644" fill="#90adbc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14">JANELA DE TESTE</text>
+  <text x="950" y="644" fill="#ffd166" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14">3 MESES</text>
+  <rect x="108" y="690" width="984" height="1" fill="#6c929d" opacity=".35"/>
+  <text x="108" y="720" fill="#b7d1dc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15">VALIDAÇÃO CRONOLÓGICA  •  TENDÊNCIA LINEAR  •  PROJEÇÃO EXPLORATÓRIA</text>
 </svg>
