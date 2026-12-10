@@ -121,6 +121,40 @@ const caseDetails = {
     ],
     disclaimer: 'Aviso: projeto estritamente educacional e quantitativo. Não constitui recomendação de compra ou venda, análise de ativo real ou aconselhamento financeiro.'
   }
+  'zapflow': {
+    status: 'Beta · Automação de comunicação',
+    dataBadge: 'Fluxo baseado em planilha',
+    overviewHeading: 'Da planilha à comunicação pelo WhatsApp Web',
+    imageCaption: 'Fluxo conceitual do ZapFlow: dados organizados em planilha como ponto de partida para comunicação em escala pelo WhatsApp Web. A imagem não representa uma captura da interface.',
+    overview: 'O ZapFlow é apresentado como um aplicativo voltado à comunicação em escala pelo WhatsApp Web, utilizando planilhas como origem das informações. A proposta é reduzir tarefas repetitivas ao conectar uma lista estruturada de destinatários e conteúdos ao fluxo de comunicação. Esta página descreve o escopo conhecido do projeto sem atribuir funcionalidades adicionais que não estejam documentadas.',
+    goal: 'Facilitar a execução de comunicações em escala a partir de informações organizadas em planilhas, tornando o processo mais estruturado do que a operação manual contato a contato.',
+    kpis: [['Excel', 'Origem dos dados'], ['WhatsApp Web', 'Canal de comunicação'], ['Em escala', 'Objetivo do fluxo']],
+    indicators: [
+      'Planilha como fonte de dados estruturados para a operação.',
+      'WhatsApp Web como canal utilizado no processo de comunicação.',
+      'Foco em reduzir atividades repetitivas associadas ao envio manual em sequência.',
+      'Escopo apresentado em nível funcional, sem métricas de volume ou desempenho não verificadas.'
+    ],
+    flow: [
+      'Organização das informações necessárias na planilha de entrada.',
+      'Utilização do aplicativo para apoiar o fluxo de comunicação a partir desses dados.',
+      'Interação com o WhatsApp Web como canal de envio.',
+      'Acompanhamento operacional do processo conforme os recursos efetivamente disponíveis na versão do projeto.'
+    ],
+    challenges: 'O principal cuidado desse tipo de automação é manter a correspondência correta entre os dados da planilha e cada comunicação, além de considerar as regras de uso e os limites operacionais do WhatsApp. A documentação pública disponível para esta integração não permite afirmar detalhes de validação, tratamento de falhas ou controles de envio.',
+    insights: 'A combinação de planilhas com um canal de comunicação amplamente utilizado pode simplificar rotinas repetitivas. O valor do protótipo está em estruturar o ponto de partida da comunicação e demonstrar uma possibilidade de automação, mantendo explícitas as limitações e a necessidade de uso responsável.',
+    technologies: ['Planilhas / Excel como fonte de dados', 'WhatsApp Web como canal de comunicação', 'Automação de tarefas repetitivas'],
+    deliverables: ['Aplicativo ZapFlow no repositório GitHub', 'Fluxo de comunicação em escala a partir de planilhas', 'Documentação e implementação disponíveis no repositório, conforme o conteúdo publicado'],
+    dataDescription: 'A descrição deste case não utiliza listas de contatos, mensagens, dados pessoais ou informações de qualquer empresa. A planilha é tratada apenas como formato de entrada do fluxo. Não são exibidos destinatários, números de telefone ou conteúdos reais.',
+    limitations: 'Não foram incluídas métricas de produtividade, quantidade de mensagens, taxas de entrega ou funcionalidades específicas sem confirmação na documentação do código. O funcionamento depende do WhatsApp Web e deve respeitar os termos de uso, as políticas antispam e o consentimento dos destinatários.',
+    nextSteps: [
+      'Documentar o formato esperado da planilha e os campos obrigatórios.',
+      'Detalhar os mecanismos de validação e tratamento de erros existentes.',
+      'Adicionar evidências de testes com dados fictícios e contatos de teste autorizados.',
+      'Documentar limites operacionais e práticas de comunicação responsável.'
+    ],
+    disclaimer: 'Aviso: projeto demonstrativo de automação de comunicação. Utilize apenas contatos e conteúdos autorizados, respeitando consentimento, privacidade, políticas antispam e termos aplicáveis do WhatsApp.'
+  },
 };
 
 const detail = caseDetails[id];
