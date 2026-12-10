@@ -126,6 +126,21 @@ const caseDetails = {
 const detail = caseDetails[id];
 const isCaseStudy = Boolean(detail);
 
+if (isCaseStudy) {
+  document.body.classList.add('case-study-data');
+  $('caseMeta').hidden = false;
+  $('caseTechnicalSection').hidden = false;
+} else {
+  $('caseMeta').hidden = true;
+  $('caseTechnicalSection').hidden = true;
+  $('caseActions').hidden = true;
+  document.querySelectorAll('.case-card-label').forEach(label => { label.hidden = true; });
+  $('caseOverviewHeading').textContent = 'Uma solução orientada por dados';
+  const legacyHeadings = document.querySelectorAll('.case-content h2');
+  ['Objetivo', 'Principais indicadores', 'Processo de construção', 'Desafios', 'Insights gerados']
+    .forEach((heading, i) => { if (legacyHeadings[i]) legacyHeadings[i].textContent = heading; });
+}
+
 document.title = p[1] + ' | Rodrigo Santos';
 $('caseCategory').textContent = p[2];
 $('caseTitle').textContent = p[1];
@@ -182,7 +197,8 @@ fillList('caseTechStack', d.technologies);
 fillList('caseDeliverables', d.deliverables);
 fillList('caseNextSteps', d.nextSteps);
 
-if (project && project.repository) {
+if (isCaseStudy && project && project.repository) {
+  $('caseActions').hidden = false;
   const link = document.createElement('a');
   link.href = project.repository;
   link.target = '_blank';
