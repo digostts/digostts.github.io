@@ -1,38 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
-  <title id="title">Simulação quantitativa de cenários para ativos</title>
-  <desc id="desc">Gráfico conceitual com histórico sintético e três trajetórias simuladas: conservadora, central e otimista.</desc>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111d43"/><stop offset="1" stop-color="#273c75"/></linearGradient>
-    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#202f5d"/><stop offset="1" stop-color="#18264d"/></linearGradient>
-    <linearGradient id="band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b5ec72" stop-opacity=".22"/><stop offset="1" stop-color="#b5ec72" stop-opacity=".02"/></linearGradient>
-  </defs>
-  <rect width="1200" height="800" fill="url(#bg)"/>
-  <circle cx="1100" cy="100" r="280" fill="#8b9cff" opacity=".08"/>
-  <circle cx="40" cy="760" r="250" fill="#61d5d0" opacity=".06"/>
-  <rect x="64" y="54" width="1072" height="692" rx="28" fill="#121d3a" stroke="#7386c5" stroke-opacity=".45"/>
-  <text x="108" y="116" fill="#aebcff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="3">DATA SCIENCE / ANÁLISE QUANTITATIVA</text>
-  <text x="108" y="168" fill="#f5f7ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="39" font-weight="700">Cenários para Ativos</text>
-  <text x="108" y="205" fill="#c0cbed" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19">Retorno, volatilidade e trajetórias hipotéticas</text>
-  <rect x="108" y="246" width="984" height="422" rx="18" fill="url(#panel)" stroke="#7788bb" stroke-opacity=".5"/>
-  <text x="146" y="292" fill="#eef1ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="700">SIMULAÇÃO DE TRAJETÓRIAS</text>
-  <g font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14">
-    <path d="M705 276H729" stroke="#65d9d2" stroke-width="4"/><text x="738" y="281" fill="#cbd7f5">Histórico</text>
-    <path d="M840 276H864" stroke="#ff9d9a" stroke-width="4"/><text x="873" y="281" fill="#cbd7f5">Conservador</text>
-    <path d="M1000 276H1024" stroke="#b5ec72" stroke-width="4"/><text x="1033" y="281" fill="#cbd7f5">Central</text>
-  </g>
-  <g stroke="#a9b8df" stroke-opacity=".17">
-    <path d="M148 356H1050M148 420H1050M148 484H1050M148 548H1050M148 612H1050"/>
-    <path d="M148 330V612M328 330V612M508 330V612M688 330V612M868 330V612M1048 330V612"/>
-  </g>
-  <path d="M148 520 L188 497 L228 512 L268 473 L308 486 L348 454 L388 465 L428 438 L468 451 L508 414 L548 431 L588 393 L628 407 L668 378 L708 390 L748 359 L788 373 L828 349 L868 362 L908 335 L948 348 L988 326 L1028 338 L1028 612 L148 612Z" fill="#65d9d2" opacity=".09"/>
-  <path d="M148 520 L188 497 L228 512 L268 473 L308 486 L348 454 L388 465 L428 438 L468 451 L508 414 L548 431 L588 393 L628 407 L668 378 L708 390 L748 359 L788 373 L828 349 L868 362 L908 335 L948 348 L988 326" fill="none" stroke="#65d9d2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M988 326 C1010 355 1030 393 1068 430" fill="none" stroke="#ff9d9a" stroke-width="5" stroke-dasharray="9 9" stroke-linecap="round"/>
-  <path d="M988 326 C1015 300 1035 276 1068 248" fill="none" stroke="#b5ec72" stroke-width="5" stroke-dasharray="9 9" stroke-linecap="round"/>
-  <path d="M988 326 C1015 326 1035 324 1068 318" fill="none" stroke="#aab8ff" stroke-width="5" stroke-dasharray="9 9" stroke-linecap="round"/>
-  <path d="M988 326V612" stroke="#c7d0f4" stroke-opacity=".4" stroke-dasharray="5 7"/>
-  <g fill="#65d9d2"><circle cx="268" cy="473" r="6"/><circle cx="428" cy="438" r="6"/><circle cx="588" cy="393" r="6"/><circle cx="748" cy="359" r="6"/><circle cx="988" cy="326" r="7"/></g>
-  <text x="148" y="642" fill="#aebde0" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14">HISTÓRICO SINTÉTICO</text>
-  <text x="900" y="642" fill="#aebde0" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14">20 PREGÕES</text>
-  <rect x="108" y="690" width="984" height="1" fill="#8e9bc9" opacity=".35"/>
-  <text x="108" y="720" fill="#cad3ef" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15">90 OBSERVAÇÕES  •  RETORNO E VOLATILIDADE  •  3 CENÁRIOS HIPOTÉTICOS</text>
-</svg>
+ <title id="title">Cenários para Ativos</title><desc id="desc">Retornos, volatilidade e trajetórias hipotéticas de uma série fictícia</desc>
+ <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111d43"/><stop offset="1" stop-color="#273c75"/></linearGradient><linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#203f56"/><stop offset="1" stop-color="#112c43"/></linearGradient></defs>
+ <rect width="1200" height="800" fill="url(#bg)"/><circle cx="1085" cy="80" r="270" fill="#aebcff" opacity=".08"/>
+ <rect x="64" y="54" width="1072" height="692" rx="28" fill="#081c30" stroke="#7595a8" stroke-opacity=".45"/>
+ <text x="108" y="116" fill="#aebcff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="3">ANÁLISE QUANTITATIVA / SÉRIES TEMPORAIS</text>
+ <text x="108" y="168" fill="#f4fbff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="39" font-weight="700">Cenários para Ativos</text>
+ <text x="108" y="205" fill="#b4cbd8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19">Retornos, volatilidade e trajetórias hipotéticas de uma série fictícia</text>
+ <rect x="108" y="246" width="984" height="422" rx="18" fill="url(#panel)" stroke="#7595a8" stroke-opacity=".4"/>
+ <text x="146" y="292" fill="#ecf7fb" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="700">VISÃO ANALÍTICA</text>
+ <g transform="translate(700,278)"><path d="M0 0H24" stroke="#65d9d2" stroke-width="5" /><text x="32" y="5" fill="#d2dfeb" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14">Histórico</text></g><g transform="translate(825,278)"><path d="M0 0H24" stroke="#b5ec72" stroke-width="5" stroke-dasharray="6 5"/><text x="32" y="5" fill="#d2dfeb" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14">Cenários</text></g>
+ <g stroke="#a9c0cd" stroke-opacity=".16"><path d="M148 356H1050M148 420H1050M148 484H1050M148 548H1050M148 612H1050"/><path d="M148 330V612M328 330V612M508 330V612M688 330V612M868 330V612M1048 330V612"/></g>
+ 
+ <path d="M148.0 601.3 L156.3 592.6 L164.5 584.4 L172.8 577.4 L181.0 571.9 L189.3 568.0 L197.5 566.0 L205.8 565.5 L214.1 566.3 L222.3 567.9 L230.6 570.0 L238.8 572.0 L247.1 573.6 L255.3 574.6 L263.6 574.7 L271.9 574.2 L280.1 573.2 L288.4 572.1 L296.6 571.1 L304.9 570.8 L313.1 571.3 L321.4 572.9 L329.7 575.5 L337.9 579.1 L346.2 583.3 L354.4 587.6 L362.7 591.7 L370.9 594.8 L379.2 596.6 L387.4 596.7 L395.7 594.9 L404.0 591.1 L412.2 585.6 L420.5 578.7 L428.7 570.9 L437.0 562.7 L445.2 554.8 L453.5 547.6 L461.8 541.5 L470.0 536.7 L478.3 533.4 L486.5 531.3 L494.8 530.2 L503.0 529.7 L511.3 529.4 L519.6 529.0 L527.8 528.2 L536.1 526.7 L544.3 524.5 L552.6 521.9 L560.8 519.0 L569.1 516.3 L577.4 514.2 L585.6 513.0 L593.9 513.1 L602.1 514.7 L610.4 517.8 L618.6 522.1 L626.9 527.5 L635.2 533.3 L643.4 539.0 L651.7 544.1 L659.9 548.0 L668.2 550.3 L676.4 550.7 L684.7 549.2 L693.0 546.0 L701.2 541.2 L709.5 535.4 L717.7 529.1 L726.0 522.7 L734.2 516.7 L742.5 511.5 L750.8 507.3 L759.0 504.0 L767.3 501.6 L775.5 499.7 L783.8 498.1 L792.0 496.4 L800.3 494.2 L808.6 491.2 L816.8 487.4 L825.1 482.9 L833.3 477.8 L841.6 472.5 L849.8 467.5 L858.1 463.2 L866.3 460.1 L874.6 458.6 L882.9 458.8" fill="none" stroke="#65d9d2" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M222.3 576.1 L230.6 573.0 L238.8 570.9 L247.1 569.9 L255.3 569.6 L263.6 569.9 L271.9 570.5 L280.1 571.2 L288.4 571.9 L296.6 572.4 L304.9 572.6 L313.1 572.8 L321.4 572.8 L329.7 573.0 L337.9 573.5 L346.2 574.3 L354.4 575.7 L362.7 577.5 L370.9 579.8 L379.2 582.4 L387.4 584.9 L395.7 587.3 L404.0 589.1 L412.2 590.1 L420.5 590.1 L428.7 588.8 L437.0 586.4 L445.2 582.7 L453.5 577.9 L461.8 572.4 L470.0 566.4 L478.3 560.3 L486.5 554.3 L494.8 548.7 L503.0 543.9 L511.3 539.7 L519.6 536.3 L527.8 533.7 L536.1 531.6 L544.3 529.9 L552.6 528.4 L560.8 527.0 L569.1 525.5 L577.4 523.9 L585.6 522.2 L593.9 520.6 L602.1 519.2 L610.4 518.1 L618.6 517.7 L626.9 518.0 L635.2 519.1 L643.4 521.1 L651.7 523.9 L659.9 527.3 L668.2 531.0 L676.4 534.7 L684.7 538.2 L693.0 541.0 L701.2 542.9 L709.5 543.7 L717.7 543.3 L726.0 541.7 L734.2 538.9 L742.5 535.3 L750.8 531.0 L759.0 526.3 L767.3 521.5 L775.5 516.9 L783.8 512.6 L792.0 508.7 L800.3 505.2 L808.6 502.1 L816.8 499.1 L825.1 496.3 L833.3 493.3 L841.6 490.2 L849.8 486.8 L858.1 483.1 L866.3 479.3 L874.6 475.5 L882.9 472.0" fill="none" stroke="#aab8ff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+ <path d="M882.9 458.8 L891.1 461.0 L899.4 463.2 L907.6 465.5 L915.9 467.7 L924.1 469.9 L932.4 472.1 L940.7 474.3 L948.9 476.5 L957.2 478.7 L965.4 480.9 L973.7 483.1 L981.9 485.2 L990.2 487.4 L998.5 489.6 L1006.7 491.8 L1015.0 493.9 L1023.2 496.1 L1031.5 498.2 L1039.7 500.4 L1048.0 502.5" fill="none" stroke="#ff9d9a" stroke-width="4" stroke-dasharray="9 8" stroke-linecap="round"/>
+ <path d="M882.9 458.8 L891.1 457.1 L899.4 455.4 L907.6 453.7 L915.9 451.9 L924.1 450.2 L932.4 448.5 L940.7 446.8 L948.9 445.0 L957.2 443.3 L965.4 441.6 L973.7 439.8 L981.9 438.1 L990.2 436.4 L998.5 434.6 L1006.7 432.9 L1015.0 431.1 L1023.2 429.4 L1031.5 427.6 L1039.7 425.9 L1048.0 424.1" fill="none" stroke="#b5ec72" stroke-width="4" stroke-dasharray="9 8" stroke-linecap="round"/>
+ <path d="M882.9 458.8 L891.1 453.1 L899.4 447.5 L907.6 441.8 L915.9 436.0 L924.1 430.3 L932.4 424.5 L940.7 418.7 L948.9 412.9 L957.2 407.0 L965.4 401.1 L973.7 395.2 L981.9 389.3 L990.2 383.3 L998.5 377.3 L1006.7 371.3 L1015.0 365.2 L1023.2 359.2 L1031.5 353.0 L1039.7 346.9 L1048.0 340.7" fill="none" stroke="#f1c66b" stroke-width="4" stroke-dasharray="9 8" stroke-linecap="round"/>
+ <path d="M882.9 330V612" stroke="#c7d0f4" stroke-opacity=".5" stroke-dasharray="5 7"/>
+ <text x="160" y="376" fill="#aabfd9" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13">90 OBSERVAÇÕES SINTÉTICAS</text>
+ <text x="900" y="376" fill="#d6e3aa" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13">20 PREGÕES SIMULADOS</text>
+ <g transform="translate(150 585)" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13"><text fill="#aab8ff" x="0" y="0">Média móvel 10</text><text fill="#ffb2ae" x="145" y="0">Conservador</text><text fill="#cbed9f" x="280" y="0">Central</text><text fill="#f1d28e" x="380" y="0">Otimista</text></g>
+ <text x="148" y="642" fill="#9fb8c5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14">HISTÓRICO SINTÉTICO</text>
+ <text x="900" y="642" fill="#9fb8c5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14">HORIZONTE SIMULADO</text>
+ <path d="M108 690H1092" stroke="#8ba9b5" stroke-opacity=".3"/>
+ <text x="108" y="720" fill="#c1d4dd" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15">90 OBSERVAÇÕES  •  MÉDIA MÓVEL DE 10  •  3 CENÁRIOS / 20 PREGÕES</text></svg>
