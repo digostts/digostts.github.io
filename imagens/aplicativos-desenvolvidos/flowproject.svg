@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
+  <title id="title">FlowProject - gestão de projetos e demandas</title>
+  <desc id="desc">Ilustração de um dashboard com indicadores, lista de projetos e quadro Kanban.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101827"/><stop offset="1" stop-color="#233e69"/></linearGradient>
+    <linearGradient id="accent" x1="0" x2="1"><stop stop-color="#5277f4"/><stop offset="1" stop-color="#47c6c4"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="12" stdDeviation="18" flood-color="#0b1831" flood-opacity=".22"/></filter>
+  </defs>
+  <rect width="960" height="600" fill="url(#background)"/>
+  <circle cx="820" cy="70" r="180" fill="#5277f4" opacity=".09"/>
+  <circle cx="110" cy="560" r="220" fill="#47c6c4" opacity=".07"/>
+  <rect x="62" y="48" width="836" height="504" rx="20" fill="#f5f7fb" filter="url(#shadow)"/>
+  <rect x="62" y="48" width="190" height="504" rx="20" fill="#101827"/>
+  <rect x="232" y="48" width="20" height="504" fill="#101827"/>
+  <rect x="85" y="73" width="30" height="30" rx="9" fill="#5277f4"/>
+  <path d="M94 92V84h5v8m4 0V79h5v13" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="124" y="94" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#fff">flow</text>
+  <text x="164" y="94" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#8ca1d4">project</text>
+  <text x="87" y="151" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5" fill="#75839a">WORKSPACE</text>
+  <rect x="77" y="166" width="160" height="38" rx="8" fill="#263b65"/>
+  <rect x="88" y="178" width="12" height="13" rx="3" fill="#8ca6fa"/>
+  <text x="111" y="190" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#fff">Visão geral</text>
+  <g font-family="Arial,sans-serif" font-size="11" fill="#aab4c5">
+    <text x="111" y="232">Projetos</text><text x="111" y="270">Demandas</text>
+  </g>
+  <g fill="none" stroke="#9aabc8" stroke-width="1.7" stroke-linecap="round">
+    <rect x="88" y="216" width="12" height="11" rx="2"/><path d="M88 221h12M94 216v11"/>
+    <path d="M89 254h11m-11 4h11m-11 4h7"/>
+  </g>
+  <text x="282" y="96" font-family="Arial,sans-serif" font-size="10" fill="#8793a5">Workspace  /  Visão geral</text>
+  <text x="282" y="139" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#172238">Visão geral</text>
+  <text x="282" y="160" font-family="Arial,sans-serif" font-size="10" fill="#8993a5">Acompanhe o que está acontecendo nos seus projetos.</text>
+  <g>
+    <rect x="282" y="184" width="136" height="78" rx="10" fill="#fff" stroke="#e8ecf2"/>
+    <rect x="430" y="184" width="136" height="78" rx="10" fill="#fff" stroke="#e8ecf2"/>
+    <rect x="578" y="184" width="136" height="78" rx="10" fill="#fff" stroke="#e8ecf2"/>
+    <rect x="726" y="184" width="144" height="78" rx="10" fill="#fff" stroke="#e8ecf2"/>
+    <g font-family="Arial,sans-serif" font-size="9" fill="#8792a4"><text x="296" y="205">Projetos</text><text x="444" y="205">Demandas abertas</text><text x="592" y="205">Em andamento</text><text x="740" y="205">Concluídas</text></g>
+    <g font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#1b2941"><text x="296" y="239">04</text><text x="444" y="239">06</text><text x="592" y="239">02</text><text x="740" y="239">08</text></g>
+    <circle cx="400" cy="199" r="5" fill="#5277f4"/><circle cx="548" cy="199" r="5" fill="#47c6c4"/><circle cx="696" cy="199" r="5" fill="#ee9a48"/><circle cx="852" cy="199" r="5" fill="#8a78e8"/>
+  </g>
+  <rect x="282" y="281" width="588" height="235" rx="11" fill="#fff" stroke="#e8ecf2"/>
+  <text x="300" y="306" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#172238">Fluxo de demandas</text>
+  <g font-family="Arial,sans-serif" font-size="9" font-weight="700">
+    <text x="300" y="337" fill="#8792a4">BACKLOG</text><text x="416" y="337" fill="#7c91cb">A FAZER</text><text x="532" y="337" fill="#5277f4">EM ANDAMENTO</text><text x="670" y="337" fill="#a18ae8">EM REVISÃO</text><text x="785" y="337" fill="#35ad83">CONCLUÍDO</text>
+  </g>
+  <g stroke="#eef1f5" fill="#fbfcfe">
+    <rect x="296" y="348" width="105" height="145" rx="7"/><rect x="412" y="348" width="105" height="145" rx="7"/><rect x="528" y="348" width="128" height="145" rx="7"/><rect x="667" y="348" width="105" height="145" rx="7"/><rect x="783" y="348" width="73" height="145" rx="7"/>
+  </g>
+  <g fill="#fff" stroke="#e6ebf2">
+    <rect x="304" y="360" width="89" height="45" rx="5"/><rect x="420" y="360" width="89" height="45" rx="5"/><rect x="536" y="360" width="112" height="48" rx="5"/><rect x="675" y="360" width="89" height="45" rx="5"/><rect x="791" y="360" width="57" height="45" rx="5"/>
+    <rect x="420" y="413" width="89" height="45" rx="5"/><rect x="536" y="416" width="112" height="48" rx="5"/>
+  </g>
+  <g font-family="Arial,sans-serif" font-size="8" fill="#516078"><text x="312" y="378">Mapear dados</text><text x="312" y="391" fill="#9aa4b2">Projeto BI</text><text x="428" y="378">Validar KPIs</text><text x="428" y="391" fill="#9aa4b2">Dashboard</text><text x="544" y="379">Construir painel</text><text x="544" y="393" fill="#9aa4b2">Indicadores</text><text x="683" y="378">Revisar base</text><text x="683" y="391" fill="#9aa4b2">Analytics</text><text x="799" y="378">Entregue</text><text x="428" y="431">Preparar fonte</text><text x="544" y="435">Documentar fluxo</text></g>
+  <rect x="544" y="446" width="56" height="4" rx="2" fill="#5277f4"/><rect x="544" y="446" width="32" height="4" rx="2" fill="url(#accent)"/>
+  <text x="300" y="536" font-family="Arial,sans-serif" font-size="8" fill="#a1aab7">FLOWPROJECT · ORGANIZAÇÃO, PRIORIDADES E ENTREGAS</text>
+</svg>
