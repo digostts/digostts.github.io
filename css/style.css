@@ -1860,3 +1860,106 @@ section {
   .case-visual img { aspect-ratio:4/3; }
   .case-section-heading { text-align:left; }
 }
+
+/* ===== GLASS HOVER EFFECTS ===== */
+/* Aplica o vidro somente em dispositivos que realmente possuem hover. */
+@media (hover: hover) and (pointer: fine) {
+    :is(
+        .stat-item,
+        .icon-box,
+        .skill-card,
+        .method-card,
+        .experience-card,
+        .academia-section,
+        .timeline-content,
+        .projeto-card,
+        .case-visual,
+        .case-grid article,
+        .case-flow,
+        .case-kpis > div,
+        .case-technical-grid article
+    ) {
+        border: 1px solid rgba(255, 255, 255, 0.58);
+        transition:
+            transform 0.28s ease,
+            box-shadow 0.28s ease,
+            background 0.28s ease,
+            border-color 0.28s ease;
+    }
+
+    :is(
+        .stat-item,
+        .icon-box,
+        .skill-card,
+        .method-card,
+        .experience-card,
+        .academia-section,
+        .timeline-content,
+        .projeto-card,
+        .case-visual,
+        .case-grid article,
+        .case-flow,
+        .case-kpis > div,
+        .case-technical-grid article
+    ):hover,
+    :is(
+        .stat-item,
+        .icon-box,
+        .skill-card,
+        .method-card,
+        .experience-card,
+        .academia-section,
+        .timeline-content,
+        .projeto-card,
+        .case-visual,
+        .case-grid article,
+        .case-flow,
+        .case-kpis > div,
+        .case-technical-grid article
+    ):focus-within {
+        background: rgba(255, 255, 255, 0.58) !important;
+        -webkit-backdrop-filter: blur(16px) saturate(165%);
+        backdrop-filter: blur(16px) saturate(165%);
+        border-color: rgba(255, 255, 255, 0.82) !important;
+        box-shadow:
+            0 18px 42px rgba(12, 70, 80, 0.16),
+            inset 0 1px 0 rgba(255, 255, 255, 0.82);
+        transform: translateY(-8px) scale(1.012);
+    }
+
+    /* Mantém a identidade do card de habilidade em destaque. */
+    .skill-card.primary-skill:hover,
+    .skill-card.primary-skill:focus-within {
+        background: linear-gradient(
+            135deg,
+            rgba(0, 152, 69, 0.76),
+            rgba(0, 163, 224, 0.68)
+        ) !important;
+        border-color: rgba(255, 255, 255, 0.62) !important;
+        box-shadow:
+            0 20px 46px rgba(0, 116, 80, 0.25),
+            inset 0 1px 0 rgba(255, 255, 255, 0.42);
+    }
+}
+
+/* Evita animações desnecessárias para quem prefere movimento reduzido. */
+@media (prefers-reduced-motion: reduce) {
+    :is(
+        .stat-item,
+        .icon-box,
+        .skill-card,
+        .method-card,
+        .experience-card,
+        .academia-section,
+        .timeline-content,
+        .projeto-card,
+        .case-visual,
+        .case-grid article,
+        .case-flow,
+        .case-kpis > div,
+        .case-technical-grid article
+    ) {
+        transition: none !important;
+    }
+}
+
