@@ -1861,105 +1861,198 @@ section {
   .case-section-heading { text-align:left; }
 }
 
-/* ===== GLASS HOVER EFFECTS ===== */
-/* Aplica o vidro somente em dispositivos que realmente possuem hover. */
-@media (hover: hover) and (pointer: fine) {
-    :is(
-        .stat-item,
-        .icon-box,
-        .skill-card,
-        .method-card,
-        .experience-card,
-        .academia-section,
-        .timeline-content,
-        .projeto-card,
-        .case-visual,
-        .case-grid article,
-        .case-flow,
-        .case-kpis > div,
-        .case-technical-grid article
-    ) {
-        border: 1px solid rgba(255, 255, 255, 0.58);
-        transition:
-            transform 0.28s ease,
-            box-shadow 0.28s ease,
-            background 0.28s ease,
-            border-color 0.28s ease;
-    }
-
-    :is(
-        .stat-item,
-        .icon-box,
-        .skill-card,
-        .method-card,
-        .experience-card,
-        .academia-section,
-        .timeline-content,
-        .projeto-card,
-        .case-visual,
-        .case-grid article,
-        .case-flow,
-        .case-kpis > div,
-        .case-technical-grid article
-    ):hover,
-    :is(
-        .stat-item,
-        .icon-box,
-        .skill-card,
-        .method-card,
-        .experience-card,
-        .academia-section,
-        .timeline-content,
-        .projeto-card,
-        .case-visual,
-        .case-grid article,
-        .case-flow,
-        .case-kpis > div,
-        .case-technical-grid article
-    ):focus-within {
-        background: rgba(255, 255, 255, 0.58) !important;
-        -webkit-backdrop-filter: blur(16px) saturate(165%);
-        backdrop-filter: blur(16px) saturate(165%);
-        border-color: rgba(255, 255, 255, 0.82) !important;
-        box-shadow:
-            0 18px 42px rgba(12, 70, 80, 0.16),
-            inset 0 1px 0 rgba(255, 255, 255, 0.82);
-        transform: translateY(-8px) scale(1.012);
-    }
-
-    /* Mantém a identidade do card de habilidade em destaque. */
-    .skill-card.primary-skill:hover,
-    .skill-card.primary-skill:focus-within {
-        background: linear-gradient(
-            135deg,
-            rgba(0, 152, 69, 0.76),
-            rgba(0, 163, 224, 0.68)
-        ) !important;
-        border-color: rgba(255, 255, 255, 0.62) !important;
-        box-shadow:
-            0 20px 46px rgba(0, 116, 80, 0.25),
-            inset 0 1px 0 rgba(255, 255, 255, 0.42);
-    }
+/* ===== GLASSMORPHISM DO PORTFÓLIO ===== */
+:root {
+    --glass-stage-bg:
+        radial-gradient(circle at 13% 18%, rgba(12, 154, 99, 0.28), transparent 34%),
+        radial-gradient(circle at 87% 76%, rgba(12, 154, 99, 0.13), transparent 38%),
+        radial-gradient(circle at 52% 48%, rgba(26, 26, 26, 0.16), transparent 62%),
+        linear-gradient(135deg, #EFEFEF 0%, #E6E6E6 100%);
 }
 
-/* Evita animações desnecessárias para quem prefere movimento reduzido. */
-@media (prefers-reduced-motion: reduce) {
-    :is(
-        .stat-item,
-        .icon-box,
-        .skill-card,
-        .method-card,
-        .experience-card,
-        .academia-section,
-        .timeline-content,
-        .projeto-card,
-        .case-visual,
-        .case-grid article,
-        .case-flow,
-        .case-kpis > div,
-        .case-technical-grid article
-    ) {
+/* O blur precisa de textura atrás dos cards para produzir profundidade. */
+body {
+    background: var(--glass-stage-bg);
+}
+
+.sobre,
+#skills,
+.experiencia,
+.projetos-hub,
+.case-overview,
+.case-content,
+.case-technical {
+    background: var(--glass-stage-bg) !important;
+}
+
+/* Vidro padrão: cartões claros com borda verde e halo discreto. */
+.glass {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 16px;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.96) 0%,
+        rgba(255, 255, 255, 0.78) 55%,
+        rgba(255, 255, 255, 0.90) 100%
+    );
+    -webkit-backdrop-filter: blur(20px) saturate(1.9);
+    backdrop-filter: blur(20px) saturate(1.9);
+    border: 1px solid rgba(12, 154, 99, 0.45);
+    box-shadow:
+        0 18px 38px rgba(26, 26, 26, 0.19),
+        0 0 28px rgba(12, 154, 99, 0.20),
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.40);
+    transition: none;
+}
+
+/* Brilho fixo no topo. O conteúdo permanece acima da película. */
+.glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.38) 0%,
+        rgba(255, 255, 255, 0) 42%
+    );
+    pointer-events: none;
+    z-index: 0;
+}
+
+.glass > *:not(.glass-reflection) {
+    position: relative;
+    z-index: 1;
+}
+
+/* Faixa de reflexo independente para não conflitar com os pseudo-elementos dos cards. */
+.glass-reflection {
+    position: absolute;
+    top: -45%;
+    left: 0;
+    width: 45%;
+    height: 190%;
+    border-radius: 999px;
+    background: linear-gradient(
+        105deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.08) 25%,
+        rgba(255, 255, 255, 0.55) 50%,
+        rgba(255, 255, 255, 0.08) 75%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform: translateX(-240%) rotate(-18deg);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2;
+}
+
+@keyframes glass-reflection-sweep {
+    from { transform: translateX(-240%) rotate(-18deg); }
+    to   { transform: translateX(340%) rotate(-18deg); }
+}
+
+@keyframes glass-pending-float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-5px); }
+}
+
+/* Flutuação opcional: reservada a cartões realmente pendentes. */
+.glass.glass-pending {
+    animation: glass-pending-float 6.5s ease-in-out infinite;
+}
+
+.glass.glass-pending:nth-child(3n + 2) { animation-delay: -2.2s; }
+.glass.glass-pending:nth-child(3n + 3) { animation-delay: -4.4s; }
+
+/* Card em estado aplicado: vidro cinza, sem halo, elevação ou reflexo. */
+.glass-applied {
+    background: linear-gradient(
+        135deg,
+        rgba(242, 242, 242, 0.50) 0%,
+        rgba(228, 228, 228, 0.34) 55%,
+        rgba(238, 238, 238, 0.44) 100%
+    ) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(0.7);
+    backdrop-filter: blur(12px) saturate(0.7);
+    border: 1px solid rgba(255, 255, 255, 0.55) !important;
+    box-shadow:
+        0 6px 16px rgba(26, 26, 26, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.60) !important;
+    color: #777 !important;
+    animation: none !important;
+}
+
+.glass-applied .glass-reflection {
+    display: none;
+}
+
+/* Mantém a identidade verde do card principal de habilidades. */
+.glass.primary-skill {
+    background: linear-gradient(
+        135deg,
+        rgba(12, 154, 99, 0.88),
+        rgba(0, 163, 224, 0.76)
+    );
+    border-color: rgba(255, 255, 255, 0.58);
+}
+
+/* Hover somente em dispositivos com mouse; sem scale. */
+@media (hover: hover) and (pointer: fine) {
+    .glass:not(.glass-applied):hover,
+    .glass:not(.glass-applied):focus-visible,
+    .glass:not(.glass-applied):focus-within {
+        transform: translateY(-4px);
+        border-color: rgba(255, 255, 255, 0.94);
+        box-shadow:
+            0 12px 22px rgba(26, 26, 26, 0.16),
+            inset 0 0 26px rgba(12, 154, 99, 0.16);
+        transition:
+            transform 0.35s ease,
+            border-color 0.35s ease,
+            box-shadow 0.35s ease;
+    }
+
+    .glass:not(.glass-applied):hover > .glass-reflection,
+    .glass:not(.glass-applied):focus-visible > .glass-reflection,
+    .glass:not(.glass-applied):focus-within > .glass-reflection {
+        opacity: 1;
+        animation: glass-reflection-sweep 0.9s ease-out both;
+    }
+
+    .glass-applied:hover,
+    .glass-applied:focus-visible,
+    .glass-applied:focus-within {
+        transform: none !important;
+        border-color: rgba(255, 255, 255, 0.55) !important;
+        box-shadow:
+            0 6px 16px rgba(26, 26, 26, 0.06),
+            inset 0 1px 0 rgba(255, 255, 255, 0.60) !important;
         transition: none !important;
     }
+
+    /* O CTA do card de projeto fica acima da faixa de reflexo. */
+    .project-carousel .projeto-card::after {
+        position: relative;
+        z-index: 3;
+    }
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .glass,
+    .glass-applied {
+        transition: none !important;
+    }
+
+    .glass.glass-pending {
+        animation: none !important;
+    }
+
+    .glass-reflection {
+        animation: none !important;
+        opacity: 0 !important;
+    }
+}
