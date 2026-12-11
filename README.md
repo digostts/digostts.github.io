@@ -1,10 +1,10 @@
-# 🎯 Portfolio - Rodrigo Santos | Analista de Business Intelligence
+# 🎯 Portfolio - Rodrigo Santos | BI & Analytics | Data Science | IA e Automação
 
-Portfolio profissional desenvolvido para destacar habilidades e experiências em Business Intelligence, com foco em **Qlik Sense**.
+Portfolio profissional desenvolvido para apresentar minha atuação em **BI & Analytics**, **Data Science**, **Inteligência Artificial** e **Automação**, com foco em transformar dados em soluções e resultados para o negócio.
 
 ## 👨‍💼 Sobre
 
-Rodrigo Santos - Analista de Business Intelligence com 3+ anos de experiência em transformação de dados em insights estratégicos.
+Rodrigo Santos - profissional de **BI & Analytics** e **Data Science**, com 3+ anos de experiência em transformação de dados em insights estratégicos, IA e automação de processos.
 
 ## 🚀 Tecnologias Utilizadas no Portfolio
 
