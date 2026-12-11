@@ -121,6 +121,55 @@ const caseDetails = {
     ],
     disclaimer: 'Aviso: projeto estritamente educacional e quantitativo. Não constitui recomendação de compra ou venda, análise de ativo real ou aconselhamento financeiro.'
   },
+  'flowproject': {
+    status: 'Versão beta · Aplicação web',
+    dataBadge: 'Gestão de projetos e demandas',
+    overviewHeading: 'Um workspace para organizar o fluxo de trabalho',
+    imageCaption: 'Representação ilustrativa da interface do FlowProject, com indicadores, projetos e etapas do quadro Kanban.',
+    overview: 'O FlowProject é uma aplicação web para centralizar projetos e demandas de Business Intelligence, análise de dados, ciência de dados, automação e desenvolvimento. A interface reúne uma visão geral do workspace, cadastro de projetos, acompanhamento de atividades, prioridades, responsáveis e prazos. O objetivo é oferecer um espaço simples para acompanhar o trabalho sem espalhar informações entre várias planilhas e listas.',
+    goal: 'Facilitar a organização de iniciativas e entregas de dados e tecnologia, oferecendo uma visão compartilhada do que existe, do que está em andamento, do que é prioritário e do que já foi concluído. Nesta versão, a aplicação funciona no navegador e foi estruturada para publicação como site estático.',
+    kpis: [['3', 'tecnologias base'], ['5', 'etapas no Kanban'], ['JSON', 'backup exportável']],
+    indicators: [
+      'Projetos organizados por área, status, responsável e prazo previsto.',
+      'Demandas vinculadas a projetos, com prioridade, responsável, status e data de entrega.',
+      'Cinco etapas de acompanhamento: Backlog, A fazer, Em andamento, Em revisão e Concluído.',
+      'Resumo visual de projetos, demandas abertas, atividades em andamento, prioridades e prazos próximos.'
+    ],
+    flow: [
+      'Cadastro do projeto com nome, área, descrição, responsável, status e período previsto.',
+      'Criação de demandas e associação opcional a um projeto, com prioridade e prazo.',
+      'Acompanhamento das tarefas no quadro Kanban, com movimentação entre etapas por arrastar e soltar.',
+      'Consulta alternativa em lista, com filtros por projeto, status, prioridade e pesquisa textual.',
+      'Exportação e importação de backup em JSON para preservar ou transportar os registros.'
+    ],
+    challenges: 'Um dos principais cuidados foi manter uma experiência direta sem exigir instalação de dependências ou configuração de servidor para a versão inicial. A persistência local simplifica o uso e a publicação, mas exige deixar explícito que os dados ficam no navegador utilizado e não são sincronizados automaticamente entre dispositivos.',
+    insights: 'Um fluxo visual ajuda a identificar gargalos e próximos passos, enquanto os filtros permitem focar em uma iniciativa ou prioridade específica. O dashboard transforma os registros cadastrados em uma leitura rápida da carga de trabalho e do andamento das entregas.',
+    technologies: [
+      'HTML5 para a estrutura das páginas e formulários',
+      'CSS3 para identidade visual e layout responsivo',
+      'JavaScript Vanilla para regras de negócio, filtros, Kanban e interações',
+      'LocalStorage API para persistência dos dados no navegador',
+      'JSON para exportação e importação de backups',
+      'GitHub Pages como opção de publicação da aplicação estática'
+    ],
+    deliverables: [
+      'Dashboard com indicadores e resumo do workspace',
+      'Cadastro, edição e exclusão de projetos e demandas',
+      'Quadro Kanban com movimentação por arrastar e soltar',
+      'Visualização em lista e filtros de pesquisa',
+      'Backup manual por exportação e importação de arquivo JSON',
+      'Interface responsiva para desktop e dispositivos móveis'
+    ],
+    dataDescription: 'A primeira abertura apresenta projetos e demandas demonstrativos para facilitar a exploração das telas. Os registros criados ou editados pelo usuário são armazenados no LocalStorage do navegador. A aplicação não envia esses registros para um servidor nesta versão.',
+    limitations: 'Esta versão beta não possui autenticação, banco de dados remoto, colaboração em tempo real ou sincronização automática entre navegadores e dispositivos. Os dados permanecem no navegador utilizado; limpar os dados do site pode removê-los. Para transferir informações, é necessário exportar e importar um backup JSON.',
+    nextSteps: [
+      'Adicionar backend e banco de dados remoto para sincronização entre dispositivos.',
+      'Implementar autenticação, perfis de acesso e colaboração entre usuários.',
+      'Criar histórico de alterações, comentários e notificações de prazo.',
+      'Ampliar os indicadores e permitir relatórios por projeto, área e período.'
+    ],
+    disclaimer: 'Aviso: versão beta com armazenamento local no navegador. Não há sincronização em nuvem nem controle de acesso multiusuário nesta versão. Faça backups periódicos dos dados.'
+  },
   'zapflow': {
     status: 'Beta · Automação de comunicação',
     dataBadge: 'Fluxo baseado em planilha',
