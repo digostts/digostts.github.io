@@ -211,3 +211,17 @@ document.querySelectorAll('[data-skill-carousel]').forEach(carousel => {
   const category = carousel.closest('.skills-category');
   setupCarousel(carousel, category.querySelector('.skills-carousel-controls div'), category.querySelector('.skill-carousel-prev'), category.querySelector('.skill-carousel-next'));
 });
+
+/* Aplica a camada de vidro aos cards presentes nesta página. */
+const portfolioGlassCardSelector = ".stat-item,\n  .icon-box,\n  .skill-card,\n  .method-card,\n  .experience-card,\n  .academia-section,\n  .timeline-content,\n  .projeto-card,\n  .case-visual,\n  .case-grid article,\n  .case-flow,\n  .case-kpis > div,\n  .case-technical-grid article";
+
+document.querySelectorAll(portfolioGlassCardSelector).forEach(card => {
+  card.classList.add('glass');
+
+  if (!card.querySelector(':scope > .glass-reflection')) {
+    const reflection = document.createElement('span');
+    reflection.className = 'glass-reflection';
+    reflection.setAttribute('aria-hidden', 'true');
+    card.append(reflection);
+  }
+});
