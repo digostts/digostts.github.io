@@ -296,3 +296,17 @@ $('previousProject').href = linkFor(selectedIndex - 1);
 $('previousProject').querySelector('span').textContent = projects[(selectedIndex - 1 + projects.length) % projects.length][1];
 $('nextProject').href = linkFor(selectedIndex + 1);
 $('nextProject').querySelector('span').textContent = projects[(selectedIndex + 1) % projects.length][1];
+
+/* Aplica a camada de vidro aos cards presentes nesta página. */
+const portfolioGlassCardSelector = ".stat-item,\n  .icon-box,\n  .skill-card,\n  .method-card,\n  .experience-card,\n  .academia-section,\n  .timeline-content,\n  .projeto-card,\n  .case-visual,\n  .case-grid article,\n  .case-flow,\n  .case-kpis > div,\n  .case-technical-grid article";
+
+document.querySelectorAll(portfolioGlassCardSelector).forEach(card => {
+  card.classList.add('glass');
+
+  if (!card.querySelector(':scope > .glass-reflection')) {
+    const reflection = document.createElement('span');
+    reflection.className = 'glass-reflection';
+    reflection.setAttribute('aria-hidden', 'true');
+    card.append(reflection);
+  }
+});
