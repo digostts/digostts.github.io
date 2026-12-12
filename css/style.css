@@ -628,6 +628,10 @@ section {
     color: var(--white);
 }
 
+.primary-skill h4 {
+    color: var(--white);
+}
+
 
 
 .skill-icon {
