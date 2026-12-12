@@ -99,25 +99,6 @@ document.querySelectorAll('.skill-card, .projeto-card, .method-card, .icon-box')
     observer.observe(el);
 });
 
-// ===== ANIMAÇÃO DAS BARRAS DE SKILL =====
-// Guarda o valor original uma única vez: evita que a barra seja zerada novamente
-// quando um card entra e sai do carrossel.
-document.querySelectorAll('.skill-bar').forEach(bar => {
-    bar.style.setProperty('--skill-level', bar.style.width || '0%');
-    bar.style.width = '0';
-});
-
-const skillObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('skill-bar-ready');
-            skillObserver.unobserve(entry.target);
-        }
-    });
-}, observerOptions);
-
-document.querySelectorAll('.skill-card').forEach(card => skillObserver.observe(card));
-
 // ===== CONTADOR ANIMADO (Stats) =====
 const animateCounter = (element, target) => {
     const numberSpan = element.querySelector('.stat-number');
