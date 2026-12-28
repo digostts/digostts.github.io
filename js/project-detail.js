@@ -17,6 +17,7 @@ const index = projects.findIndex(project => project[0] === id);
 const selectedIndex = index >= 0 ? index : 0;
 const p = projects[selectedIndex];
 const project = projectData.find(item => item.id === p[0]);
+if (project && project.url) { window.location.replace(project.url); }
 
 const caseDetails = {
   'obitos-predicao': {
@@ -357,7 +358,10 @@ if (isCaseStudy && project && project.repository) {
   $('caseActions').append(link);
 }
 
-const linkFor = position => 'projeto.html?id=' + projects[(position + projects.length) % projects.length][0];
+const linkFor = position => {
+  const target = projectData.find(item => item.id === projects[(position + projects.length) % projects.length][0]);
+  return target && target.url ? target.url : 'projeto.html?id=' + target.id;
+};
 $('previousProject').href = linkFor(selectedIndex - 1);
 $('previousProject').querySelector('span').textContent = projects[(selectedIndex - 1 + projects.length) % projects.length][1];
 $('nextProject').href = linkFor(selectedIndex + 1);
