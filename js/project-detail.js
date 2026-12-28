@@ -204,6 +204,72 @@ const caseDetails = {
     ],
     disclaimer: 'Aviso: projeto demonstrativo de automação de comunicação. Utilize apenas contatos e conteúdos autorizados, respeitando consentimento, privacidade, políticas antispam e termos aplicáveis do WhatsApp.'
   },
+  'rs-solucoes': {
+    status: 'Empresa própria · Desde junho de 2026',
+    dataBadge: 'Salvador, Bahia',
+    overviewHeading: 'Menos trabalho manual. Mais inteligência para gerir.',
+    imageCaption: 'Identidade visual da RS Soluções e suas três frentes de atuação: automação de rotinas, painéis de BI e desenvolvimento de softwares e aplicativos.',
+    overview: 'A RS Soluções é a empresa que fundei em junho de 2026, em Salvador, Bahia, onde atuo como fundador e CEO. Ela reúne em um só negócio as frentes que desenvolvi ao longo da minha trajetória em dados: automação de rotinas, painéis de BI e desenvolvimento de softwares e aplicativos. O foco são pequenas e médias empresas que ainda dependem de tarefas manuais, planilhas atualizadas na mão e informações espalhadas para gerir o negócio.',
+    goal: 'Ajudar pequenas e médias empresas a trocar trabalho manual repetitivo por processos automáticos e informação organizada para decidir, com soluções proporcionais ao tamanho e ao momento de cada negócio.',
+    kpis: [['3', 'frentes de atuação'], ['PME', 'público atendido'], ['Realume', 'primeiro produto próprio']],
+    indicators: [
+      'Diagnóstico de automação: leitura da rotina da empresa para identificar tarefas manuais que podem ser automatizadas.',
+      'Planilha que Trabalha Sozinha: relatórios e controles que se atualizam sem retrabalho manual.',
+      'WhatsApp Organizado: estruturação do atendimento e das cobranças pelo WhatsApp da empresa.',
+      'Painel do Dono: indicadores do negócio reunidos em um painel único para acompanhar resultados.'
+    ],
+    flow: [
+      'Diagnóstico da rotina e dos dados disponíveis na empresa.',
+      'Definição da solução proporcional ao problema: automação, painel ou sistema.',
+      'Construção e validação da entrega junto ao cliente.',
+      'Acompanhamento e evolução conforme o uso no dia a dia.'
+    ],
+    challenges: 'O desafio de atender pequenas e médias empresas é traduzir tecnologia em resultado que o dono entende: tempo economizado, menos erros e mais controle sobre o negócio. Cada solução precisa caber na rotina real da empresa, sem exigir equipe técnica própria nem processos complexos de adoção.',
+    insights: 'A RS Soluções também funciona como laboratório dos meus próprios produtos. O Realume, aplicativo de controle financeiro pessoal, é o primeiro produto próprio da empresa e reúne, em um produto digital, o que aprendi construindo painéis e automações para transformar dados em decisão.',
+    technologies: ['Automação de rotinas e de relatórios', 'Qlik Sense e Power BI para painéis de BI', 'Desenvolvimento de softwares e aplicativos', 'Integrações com planilhas, WhatsApp e sistemas da empresa'],
+    deliverables: ['Diagnóstico de automação da rotina', 'Automações de relatórios e planilhas', 'Organização do atendimento no WhatsApp', 'Painel de indicadores do negócio', 'Softwares e aplicativos sob medida', 'Realume, aplicativo de controle financeiro pessoal (primeiro produto próprio)'],
+    dataDescription: 'Os projetos da RS Soluções trabalham com os dados operacionais de cada cliente, tratados dentro do escopo contratado. Nenhum dado de cliente é exibido neste portfólio.',
+    limitations: 'A empresa está em fase inicial de operação, com atendimento concentrado em Salvador e também de forma remota. Os serviços são dimensionados para pequenas e médias empresas; demandas fora desse escopo são avaliadas caso a caso.',
+    nextSteps: [
+      'Ampliar o portfólio de automações para pequenas e médias empresas.',
+      'Lançar o Realume na Google Play.',
+      'Publicar novos cases com resultados de projetos.'
+    ],
+    disclaimer: 'Acompanhe a RS Soluções no Instagram (instagram.com/rssolucoes.dados) e no LinkedIn (linkedin.com/company/rs-solucoes-dados).'
+  },
+  'realume': {
+    status: 'Em lançamento · Teste fechado na Google Play',
+    dataBadge: 'Aplicativo Android',
+    overviewHeading: 'Clareza para enxergar o seu dinheiro',
+    imageCaption: 'Representação ilustrativa da tela inicial do Realume, com saldo do mês, receitas, despesas e fatura do cartão. A imagem é uma ilustração conceitual, sem valores reais.',
+    overview: 'O Realume é um aplicativo Android de controle financeiro pessoal desenvolvido pela RS Soluções, o primeiro produto próprio da empresa. O nome junta real, a moeda, com lume, luz: clareza para enxergar o dinheiro e cuidar dele em dia. O app reúne em um só lugar o painel do mês com saldo, receitas e despesas, o registro de lançamentos e o controle de cartões de crédito e faturas. Funciona no aparelho, com uso local gratuito, e oferece recursos online no plano Premium.',
+    goal: 'Dar ao usuário uma visão clara e atualizada do próprio dinheiro: quanto entrou, quanto saiu, o que está pendente e quanto a fatura do cartão vai cobrar, sem depender de planilhas atualizadas na mão.',
+    kpis: [['1', 'painel mensal completo'], ['100%', 'uso local gratuito'], ['Premium', 'backup online e exportações']],
+    indicators: [
+      'Painel mensal com receitas, despesas, saldo de hoje e pendências do mês.',
+      'Lançamentos de receitas, despesas e transferências entre contas, organizados por categorias e pastas.',
+      'Cartões de crédito com limite, dia de fechamento e vencimento, e faturas acompanhadas mês a mês.',
+      'Orçamento por categoria com alertas, meta de reserva e a leitura de quanto sobrou no mês.'
+    ],
+    flow: [
+      'Cadastro das contas, dos cartões e das categorias pelo próprio usuário.',
+      'Registro dos lançamentos de receitas e despesas ao longo do mês.',
+      'Acompanhamento do painel: saldo, pendências e fatura do cartão em formação.',
+      'Fechamento do mês com a leitura do que foi economizado e do que ficou pendente.'
+    ],
+    challenges: 'O maior cuidado técnico é a fidelidade dos cálculos: saldo acumulado até o fim do mês exibido, fatura do cartão aparecendo uma única vez no mês do vencimento e lançamentos pagos antecipadamente entrando no mês do pagamento. Cada regra foi conferida contra o comportamento esperado antes de virar versão pública de teste.',
+    insights: 'Construir o Realume mostrou que controle financeiro pessoal depende menos de gráficos sofisticados e mais de regras de data e de fatura corretas. O projeto também virou o primeiro ciclo completo de produto da RS Soluções: desenvolvimento, testes com usuários reais e preparação para publicação em loja.',
+    technologies: ['Android', 'HTML, CSS e JavaScript na interface do aplicativo', 'Dados locais no aparelho, com funcionamento offline', 'Backup e sincronização online no plano Premium', 'Google Play: teste fechado em andamento'],
+    deliverables: ['Aplicativo Android de controle financeiro pessoal', 'Painel mensal com saldo, receitas, despesas e pendências', 'Controle de cartões de crédito e faturas', 'Orçamento por categoria, meta de reserva e busca global', 'Backup online, notificações e exportações no plano Premium'],
+    dataDescription: 'Os dados financeiros são do próprio usuário e ficam no aparelho no uso local. No plano Premium, o backup online guarda uma cópia sincronizada vinculada à conta do usuário, que só acessa os próprios dados. Nenhum dado financeiro real é exibido neste portfólio.',
+    limitations: 'O aplicativo está em fase de lançamento: hoje ele roda em teste fechado na Google Play, com um grupo de testadores, antes da publicação aberta. O uso local é gratuito e completo; backup e sincronização online, notificações e exportações avançadas fazem parte do plano Premium.',
+    nextSteps: [
+      'Concluir o período de teste fechado na Google Play.',
+      'Publicar a versão aberta na Google Play.',
+      'Evoluir relatórios e exportações a partir do uso dos testadores.'
+    ],
+    disclaimer: 'Aviso: o Realume está em teste fechado na Google Play. A página pública do aplicativo será divulgada aqui quando a versão aberta for publicada.'
+  },
 };
 
 const detail = caseDetails[id];
