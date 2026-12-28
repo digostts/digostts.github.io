@@ -2320,3 +2320,17 @@ body {
         grid-auto-rows: auto;
     }
 }
+
+/* ===== EXPERIÊNCIA: ALTURA ÚNICA ENTRE AS ABAS PROFISSIONAL E ACADÊMICA =====
+   Regra única e compartilhada: os cards das duas abas têm a mesma altura
+   mínima, dimensionada pelo conteúdo mais alto medido entre as seis
+   cartas (461,1px, nas larguras de 769px a 1190px), com margem de
+   segurança. Como os cards seguem com height: auto e overflow: visible,
+   nenhum conteúdo é cortado: se algo crescer além da altura mínima, o
+   card acompanha. No mobile (até 768px) vale o comportamento atual. */
+@media (min-width: 769px) {
+    .experiencia .experience-card,
+    .experiencia .academia-section {
+        min-height: 470px;
+    }
+}
