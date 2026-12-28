@@ -585,12 +585,12 @@
 }
 .rs-side-item i { font-size: .95rem; }
 .rs-side-item:hover { background: rgba(0, 200, 170, .20); color: #fff; transform: translateX(-3px); }
-.rs-side-item.rs-side-highlight {
+.rs-side-item.active {
     background: var(--rs-grad);
     color: #04241C;
     box-shadow: 0 10px 22px rgba(0, 200, 170, .35);
 }
-.rs-side-item.rs-side-highlight:hover { background: var(--rs-grad); color: #04241C; }
+.rs-side-item.active:hover { background: var(--rs-grad); color: #04241C; }
 
 /* ---------- animação de entrada ---------- */
 .rs-reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }

@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="shortcut icon" href="../favicon.svg">
   <link rel="stylesheet" href="../css/style.css?v=rs-catalogo-20261228">
-  <link rel="stylesheet" href="rs.css?v=menu-lateral-20261228">
+  <link rel="stylesheet" href="rs.css?v=menu-lateral-scrollspy-20261228">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="project-page rs-page">
@@ -247,7 +247,6 @@
     <a href="#frentes" class="rs-side-item"><i class="fas fa-layer-group"></i><span>Frentes</span></a>
     <a href="#servicos" class="rs-side-item"><i class="fas fa-briefcase"></i><span>Serviços</span></a>
     <a href="#catalogo" class="rs-side-item"><i class="fas fa-mobile-screen"></i><span>Catálogo</span></a>
-    <a href="realume/" class="rs-side-item rs-side-highlight"><i class="fas fa-wallet"></i><span>Realume</span></a>
     <a href="#contato" class="rs-side-item"><i class="fas fa-envelope"></i><span>Contato</span></a>
   </nav>
 
@@ -268,6 +267,18 @@
       entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('inview'); revealObserver.unobserve(entry.target); } });
     }, { threshold: 0.12 });
     document.querySelectorAll('.rs-reveal').forEach(el => revealObserver.observe(el));
+    const sideItems = document.querySelectorAll('.rs-side-menu .rs-side-item[href^="#"]');
+    const sideItemById = new Map();
+    sideItems.forEach(item => sideItemById.set(item.getAttribute('href').slice(1), item));
+    const setActiveSideItem = id => {
+      sideItems.forEach(item => item.classList.toggle('active', sideItemById.get(id) === item));
+    };
+    const spyObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if (entry.isIntersecting) setActiveSideItem(entry.target.id); });
+    }, { rootMargin: '-38% 0px -55% 0px' });
+    document.querySelectorAll('main section[id]').forEach(section => {
+      if (sideItemById.has(section.id)) spyObserver.observe(section);
+    });
   </script>
 </body>
 </html>
