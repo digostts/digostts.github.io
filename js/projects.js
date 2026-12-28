@@ -6,7 +6,13 @@ if (hub && template) hub.append(template.content.cloneNode(true));
 
 function openProject(card) {
   const projectId = card.dataset.projectId;
-  if (projectId) window.location.href = `projeto.html?id=${projectId}`;
+  if (!projectId) return;
+  const project = projectData.find(item => item.id === projectId);
+  if (project && project.url) {
+    window.location.href = project.url;
+    return;
+  }
+  window.location.href = `projeto.html?id=${projectId}`;
 }
 
 document.querySelectorAll('.project-panel').forEach(panel => {

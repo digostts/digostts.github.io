@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Projeto de machine learning de Rodrigo Santos: previsão de readmissão hospitalar em menos de 30 dias, com dados públicos do UCI Machine Learning Repository e métricas reais de avaliação.">
+  <title>Readmissão Hospitalar em 30 dias | Rodrigo Santos</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="shortcut icon" href="../favicon.svg">
+  <link rel="stylesheet" href="../css/style.css?v=glassmorphism-20261210-v2">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .metrics-table { width:100%; border-collapse:collapse; margin:1.1rem 0 1.4rem; font-size:.95rem; }
+    .metrics-table th, .metrics-table td { border:1px solid rgba(0,0,0,.12); padding:.65rem .8rem; text-align:right; }
+    .metrics-table th:first-child, .metrics-table td:first-child { text-align:left; }
+    .metrics-table thead th { background:linear-gradient(135deg, rgba(0,152,69,.12), rgba(0,163,224,.12)); color:#123; }
+    .metrics-table tbody th { font-weight:700; color:#234; }
+    .cm-wrap { display:grid; grid-template-columns:repeat(2,1fr); gap:1.2rem; margin:1rem 0 1.4rem; }
+    .cm-wrap h3 { font-size:1rem; margin-bottom:.5rem; }
+    .chart-figure { margin:0 0 1.2rem; }
+    .chart-figure img { width:100%; height:auto; display:block; border-radius:12px; border:1px solid rgba(0,0,0,.08); }
+    .chart-figure figcaption { color:var(--gray); font-size:.85rem; margin-top:.5rem; }
+    @media (max-width:768px) { .cm-wrap { grid-template-columns:1fr; } .metrics-table { font-size:.82rem; } }
+  </style>
+</head>
+<body class="project-page">
+  <header>
+    <nav class="navbar">
+      <div class="container">
+        <a href="../index.html" class="logo"><img src="../favicon.svg" alt="" class="logo-icon"><span>Rodrigo Santos</span></a>
+        <ul id="menu-principal" class="nav-menu">
+          <li><a href="../index.html#home">Início</a></li>
+          <li><a href="../index.html#sobre">Sobre</a></li>
+          <li><a href="../index.html#skills">Habilidades</a></li>
+          <li><a href="../index.html#projetos">Projetos</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+        <button class="hamburger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="case-hero">
+      <div class="container">
+        <a class="case-back" href="../index.html#projetos"><i class="fas fa-arrow-left"></i> Voltar aos projetos</a>
+        <span class="section-eyebrow">Predição / Machine Learning</span>
+        <h1>Previsão de readmissão hospitalar em menos de 30 dias</h1>
+        <p>Projeto demonstrável de classificação binária: usando apenas informações disponíveis durante a internação e no momento da alta de um paciente com diabetes, estimar a probabilidade de ele ser readmitido no hospital em menos de 30 dias. O modelo entrega uma probabilidade estimada, e não um diagnóstico nem uma decisão clínica.</p>
+        <div class="case-meta">
+          <span class="case-status">Projeto demonstrativo de portfólio</span>
+          <span class="case-data-badge">Dados públicos: UCI, licença CC BY 4.0</span>
+        </div>
+        <div class="projeto-tags">
+          <span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">Classificação</span><span class="tag">Saúde</span><span class="tag">Dados Públicos</span>
+        </div>
+        <div class="case-actions">
+          <a class="case-repo-button" href="analise.py"><i class="fas fa-code"></i> Código: analise.py</a>
+          <a class="case-repo-button" href="relatorio-tecnico.md"><i class="fas fa-file-lines"></i> Relatório técnico completo</a>
+          <a class="case-repo-button" href="resultados.json"><i class="fas fa-database"></i> resultados.json</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-overview">
+      <div class="container">
+        <figure class="case-visual">
+          <img src="../imagens/predicoes-em-destaque/readmissao-hospitalar.svg" alt="Ilustração do projeto com curvas ROC esquemáticas dos dois modelos">
+          <figcaption>Ilustração do projeto, com as curvas ROC em traço esquemático. Os valores exatos da avaliação estão na tabela de métricas desta página e no arquivo resultados.json.</figcaption>
+        </figure>
+        <div class="case-overview-copy">
+          <span class="section-eyebrow">Visão geral do projeto</span>
+          <h2>Um problema real, uma avaliação honesta</h2>
+          <p>Readmissões hospitalares precoces são um indicador de qualidade assistencial e um custo relevante para sistemas de saúde. Neste projeto, dois modelos foram treinados e avaliados sobre a mesma divisão de dados: uma regressão logística, como linha de base interpretável, e um random forest, para capturar relações não lineares. Os dois ficaram com ROC AUC perto de 0,64, desempenho modesto e compatível com o que a literatura encontra neste conjunto. A página mostra os números como eles são, incluindo onde cada modelo falha.</p>
+          <div class="case-kpis">
+            <div><strong>69.973</strong><span>registros na base de análise</span></div>
+            <div><strong>0,6477</strong><span>ROC AUC do melhor modelo</span></div>
+            <div><strong>8,97%</strong><span>de casos positivos no alvo</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-content">
+      <div class="container">
+        <div class="case-grid">
+          <article>
+            <span class="case-card-label">01 / Objetivo</span>
+            <h2>A pergunta do projeto</h2>
+            <p>É possível, no momento da alta, separar pacientes com maior e menor risco de readmissão em menos de 30 dias usando somente os dados registrados na internação? A resposta prática do estudo: sim, parcialmente. O melhor modelo encontra cerca de metade das readmissões precoces, ao custo de muitos alarmes falsos, e essa limitação está quantificada na seção de resultados.</p>
+          </article>
+          <article>
+            <span class="case-card-label">02 / Dados públicos</span>
+            <h2>Fonte, licença e recorte</h2>
+            <p>Todos os dados são públicos e anonimizados. Nenhum dado interno de trabalho, dado pessoal identificável ou base proprietária foi usado.</p>
+            <ul class="case-list">
+              <li>Conjunto: Diabetes 130-US hospitals for years 1999-2008</li>
+              <li>Fonte: <a href="https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008" target="_blank" rel="noopener noreferrer">UCI Machine Learning Repository</a></li>
+              <li>Licença: CC BY 4.0 (uso permitido com atribuição)</li>
+              <li>Base bruta: 101.766 encontros hospitalares e 50 colunas, de 130 hospitais dos Estados Unidos, entre 1999 e 2008</li>
+              <li>Base de análise: 69.973 registros e 24 atributos, com 6.277 readmissões em menos de 30 dias (8,97%)</li>
+              <li>Estudo de origem: Strack et al. (2014), BioMed Research International</li>
+            </ul>
+          </article>
+        </div>
+
+        <article class="case-flow">
+          <span class="case-card-label">03 / Método</span>
+          <h2>Processo de construção</h2>
+          <ol>
+            <li>Base bruta do UCI com 101.766 encontros e 50 colunas; o caractere de ausência do arquivo original foi tratado como valor faltante.</li>
+            <li>Um registro por paciente (apenas o primeiro encontro) e remoção das altas em que a readmissão é impossível por definição, como óbito e cuidados paliativos: 69.973 registros restantes.</li>
+            <li>Pré-processamento: idade convertida para o ponto médio da faixa, diagnósticos ICD-9 agrupados por sistema, medicamentos resumidos em contagens e ordinais, imputação pela mediana ou pela moda e one-hot encoding das categorias.</li>
+            <li>Divisão estratificada pelo alvo, com seed fixa 42: 55.978 registros no treino (80%) e 13.995 no teste (20%). O teste não foi usado em nenhuma etapa de ajuste.</li>
+            <li>Dois modelos com ponderação de classes para lidar com o desbalanceamento: regressão logística (C igual a 1,0, solver lbfgs) e random forest com 300 árvores.</li>
+            <li>Avaliação somente no conjunto de teste, com limiar de classificação de 0,5: ROC AUC, acurácia, precisão, recall, F1 e matriz de confusão.</li>
+          </ol>
+        </article>
+
+        <div class="case-grid">
+          <article style="grid-column:1/-1">
+            <span class="case-card-label">04 / Resultados</span>
+            <h2>Métricas reais no conjunto de teste</h2>
+            <p>Métricas calculadas sobre os 13.995 registros do conjunto de teste (12.740 da classe negativa e 1.255 da classe positiva), com limiar de 0,5:</p>
+            <table class="metrics-table">
+              <thead>
+                <tr><th>Modelo</th><th>ROC AUC</th><th>Acurácia</th><th>Precisão</th><th>Recall</th><th>F1</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>Regressão logística</th><td>0,6477</td><td>0,6693</td><td>0,1383</td><td>0,5139</td><td>0,2180</td></tr>
+                <tr><th>Random forest</th><td>0,6372</td><td>0,9105</td><td>1,0000</td><td>0,0024</td><td>0,0048</td></tr>
+              </tbody>
+            </table>
+            <div class="cm-wrap">
+              <div>
+                <h3>Matriz de confusão: regressão logística</h3>
+                <table class="metrics-table">
+                  <thead><tr><th></th><th>Previsto 0</th><th>Previsto 1</th></tr></thead>
+                  <tbody>
+                    <tr><th>Real 0</th><td>8.722</td><td>4.018</td></tr>
+                    <tr><th>Real 1</th><td>610</td><td>645</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div>
+                <h3>Matriz de confusão: random forest</h3>
+                <table class="metrics-table">
+                  <thead><tr><th></th><th>Previsto 0</th><th>Previsto 1</th></tr></thead>
+                  <tbody>
+                    <tr><th>Real 0</th><td>12.740</td><td>0</td></tr>
+                    <tr><th>Real 1</th><td>1.252</td><td>3</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p><strong>Leitura honesta.</strong> A regressão logística foi o melhor modelo. No limiar de 0,5, ela sinalizou 4.663 pacientes como prováveis readmissões: 645 eram de fato readmissões (precisão de 13,83%) e 610 readmissões reais escaparam (recall de 51,39%). Em linguagem prática, ela encontra cerca de metade das readmissões precoces ao custo de aproximadamente 6 alarmes falsos para cada acerto.</p>
+            <p>O random forest ilustra uma armadilha clássica de bases desbalanceadas. A acurácia de 0,9105 parece alta, mas reflete a classe majoritária: no limiar de 0,5, ele quase não sinaliza positivos, previu a classe positiva apenas 3 vezes no teste inteiro. A precisão de 1,0000 se apoia nesses únicos 3 casos e não tem valor prático. A ROC AUC de 0,6372 mostra que a ordenação por risco dele é parecida com a da regressão logística; o problema está no limiar, inadequado para as probabilidades conservadoras que o algoritmo produz em classes raras.</p>
+          </article>
+        </div>
+
+        <div class="case-grid">
+          <article style="grid-column:1/-1">
+            <span class="case-card-label">05 / Importância das variáveis</span>
+            <h2>O que o random forest mais usou</h2>
+            <figure class="chart-figure">
+              <svg viewBox="0 0 920 526" width="100%" role="img" aria-label="Gráfico de barras com as 15 variáveis mais importantes do random forest" xmlns="http://www.w3.org/2000/svg" style="max-width:920px;display:block"><defs><linearGradient id="barGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#009845"/><stop offset="1" stop-color="#00A3E0"/></linearGradient></defs><text x="308" y="23" text-anchor="end" font-size="14" fill="#234">Nº de exames laboratoriais</text><rect x="320" y="8" width="470.0" height="20" rx="4" fill="url(#barGrad)"/><text x="798.0" y="23" font-size="13" fill="#456">0,0999</text><text x="308" y="57" text-anchor="end" font-size="14" fill="#234">Nº de medicamentos</text><rect x="320" y="42" width="411.2" height="20" rx="4" fill="url(#barGrad)"/><text x="739.2" y="57" font-size="13" fill="#456">0,0874</text><text x="308" y="91" text-anchor="end" font-size="14" fill="#234">Tempo de internação</text><rect x="320" y="76" width="304.9" height="20" rx="4" fill="url(#barGrad)"/><text x="632.9" y="91" font-size="13" fill="#456">0,0648</text><text x="308" y="125" text-anchor="end" font-size="14" fill="#234">Idade (ponto médio da faixa)</text><rect x="320" y="110" width="246.1" height="20" rx="4" fill="url(#barGrad)"/><text x="574.1" y="125" font-size="13" fill="#456">0,0523</text><text x="308" y="159" text-anchor="end" font-size="14" fill="#234">Nº de diagnósticos</text><rect x="320" y="144" width="219.7" height="20" rx="4" fill="url(#barGrad)"/><text x="547.7" y="159" font-size="13" fill="#456">0,0467</text><text x="308" y="193" text-anchor="end" font-size="14" fill="#234">Nº de procedimentos</text><rect x="320" y="178" width="212.7" height="20" rx="4" fill="url(#barGrad)"/><text x="540.7" y="193" font-size="13" fill="#456">0,0452</text><text x="308" y="227" text-anchor="end" font-size="14" fill="#234">Uso de insulina (ordinal)</text><rect x="320" y="212" width="138.3" height="20" rx="4" fill="url(#barGrad)"/><text x="466.3" y="227" font-size="13" fill="#456">0,0294</text><text x="308" y="261" text-anchor="end" font-size="14" fill="#234">Uso de serviços no ano anterior</text><rect x="320" y="246" width="108.7" height="20" rx="4" fill="url(#barGrad)"/><text x="436.7" y="261" font-size="13" fill="#456">0,0231</text><text x="308" y="295" text-anchor="end" font-size="14" fill="#234">Alta para casa</text><rect x="320" y="280" width="86.6" height="20" rx="4" fill="url(#barGrad)"/><text x="414.6" y="295" font-size="13" fill="#456">0,0184</text><text x="308" y="329" text-anchor="end" font-size="14" fill="#234">Internações anteriores</text><rect x="320" y="314" width="80.0" height="20" rx="4" fill="url(#barGrad)"/><text x="408.0" y="329" font-size="13" fill="#456">0,0170</text><text x="308" y="363" text-anchor="end" font-size="14" fill="#234">3º diagnóstico: circulatório</text><rect x="320" y="348" width="78.6" height="20" rx="4" fill="url(#barGrad)"/><text x="406.6" y="363" font-size="13" fill="#456">0,0167</text><text x="308" y="397" text-anchor="end" font-size="14" fill="#234">2º diagnóstico: circulatório</text><rect x="320" y="382" width="77.6" height="20" rx="4" fill="url(#barGrad)"/><text x="405.6" y="397" font-size="13" fill="#456">0,0165</text><text x="308" y="431" text-anchor="end" font-size="14" fill="#234">3º diagnóstico: outro grupo</text><rect x="320" y="416" width="77.6" height="20" rx="4" fill="url(#barGrad)"/><text x="405.6" y="431" font-size="13" fill="#456">0,0165</text><text x="308" y="465" text-anchor="end" font-size="14" fill="#234">Hemoglobina glicada (ordinal)</text><rect x="320" y="450" width="76.7" height="20" rx="4" fill="url(#barGrad)"/><text x="404.7" y="465" font-size="13" fill="#456">0,0163</text><text x="308" y="499" text-anchor="end" font-size="14" fill="#234">Sexo feminino</text><rect x="320" y="484" width="73.9" height="20" rx="4" fill="url(#barGrad)"/><text x="401.9" y="499" font-size="13" fill="#456">0,0157</text></svg>
+              <figcaption>Gráfico desenhado a partir dos valores de resultados.json. Importância por redução média de impureza, medida interna do random forest. Ela indica o quanto cada variável ajudou nas divisões das árvores, e não uma relação causal.</figcaption>
+            </figure>
+            <ul class="case-list">
+              <li>Número de exames laboratoriais: 0,0999</li>
+              <li>Número de medicamentos: 0,0874</li>
+              <li>Tempo de internação: 0,0648</li>
+              <li>Idade (ponto médio da faixa): 0,0523</li>
+              <li>Número de diagnósticos: 0,0467</li>
+              <li>Número de procedimentos: 0,0452</li>
+              <li>Uso de insulina (ordinal): 0,0294</li>
+              <li>Uso de serviços no ano anterior: 0,0231</li>
+              <li>Alta para casa (destino da alta): 0,0184</li>
+              <li>Internações anteriores: 0,0170</li>
+            </ul>
+            <p>O restante das 15 primeiras posições, com valores entre 0,0167 e 0,0157, inclui os diagnósticos circulatórios do segundo e terceiro diagnósticos, o exame de hemoglobina glicada e o sexo do paciente. A lista completa está em <a href="resultados.json">resultados.json</a>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-technical">
+      <div class="container">
+        <div class="case-section-heading">
+          <span class="section-eyebrow">Limitações e uso responsável</span>
+          <h2>Onde este modelo não deve ser usado</h2>
+          <p>Os números desta página valem somente para o recorte e o período dos dados analisados. Nenhum desempenho fora desse recorte é prometido ou deve ser presumido.</p>
+        </div>
+        <div class="case-technical-grid">
+          <article>
+            <h3><i class="fas fa-triangle-exclamation"></i> Limitações</h3>
+            <ul class="case-list">
+              <li>Recorte e período: dados de 1999 a 2008. Protocolos clínicos, medicamentos e perfil epidemiológico mudaram desde então.</li>
+              <li>Contexto: 130 hospitais dos Estados Unidos, com sistema de saúde e critérios de alta diferentes dos do Brasil. O modelo não é transferível para o contexto brasileiro sem revalidação completa.</li>
+              <li>Desbalanceamento: apenas 8,97% de casos positivos. A acurácia é enganosa nesse cenário, e precisão e recall ficam necessariamente limitados.</li>
+              <li>Variáveis ausentes ou descartadas: peso (96,86% ausente), especialidade médica (49,08%) e fonte pagadora (39,56%) saíram da análise. Fatores como adesão ao tratamento, rede de apoio e condições socioeconômicas não existem na base.</li>
+              <li>Apenas o primeiro encontro de cada paciente foi usado, o que descarta o histórico de internações repetidas.</li>
+              <li>Avaliação em uma única divisão treino e teste com seed 42, sem validação cruzada, validação externa ou análise de calibração das probabilidades.</li>
+            </ul>
+          </article>
+          <article>
+            <h3><i class="fas fa-shield-heart"></i> Uso responsável</h3>
+            <ul class="case-list">
+              <li>Este projeto é um exercício de portfólio com dados públicos anonimizados, sob licença CC BY 4.0, com atribuição ao UCI Machine Learning Repository.</li>
+              <li>O modelo não deve ser usado para decisão clínica, triagem, priorização de pacientes, negativa de atendimento ou qualquer finalidade assistencial ou comercial em saúde.</li>
+              <li>Probabilidades de um modelo com ROC AUC perto de 0,65 não sustentam decisões individuais. Um uso real exigiria validação prospectiva, análise de viés, governança clínica e aprovação ética e regulatória.</li>
+            </ul>
+          </article>
+          <article>
+            <h3><i class="fas fa-file-export"></i> Arquivos do projeto</h3>
+            <ul class="case-list">
+              <li><a href="analise.py">analise.py</a>: script único e reproduzível, com seed fixa 42</li>
+              <li><a href="resultados.json">resultados.json</a>: métricas reais da execução registrada</li>
+              <li><a href="relatorio-tecnico.md">relatorio-tecnico.md</a>: relatório técnico completo, com método, interpretação e limitações</li>
+              <li>Gráficos desta página: desenhados a partir dos valores de resultados.json (ilustração das curvas ROC e gráfico de barras com as 15 maiores importâncias)</li>
+            </ul>
+          </article>
+          <article>
+            <h3><i class="fas fa-code"></i> Tecnologias utilizadas</h3>
+            <ul class="case-list">
+              <li>Python 3.12, pandas e scikit-learn</li>
+              <li>Regressão logística com padronização e ponderação de classes</li>
+              <li>Random forest com 300 árvores e ponderação de classes</li>
+              <li>Matplotlib para os gráficos</li>
+            </ul>
+          </article>
+        </div>
+        <p class="case-disclaimer">Todos os números desta página foram gerados pela execução do script analise.py e estão gravados em resultados.json. Para reproduzir: baixar os dados da fonte oficial do UCI, instalar as dependências e rodar o script. Qualquer divergência em uma nova execução indica mudança de versão das bibliotecas ou dos dados servidos pela fonte.</p>
+      </div>
+    </section>
+
+    <nav class="case-navigation">
+      <a href="../index.html#projetos"><i class="fas fa-arrow-left"></i><span>Todos os projetos</span></a>
+      <a href="../index.html#projetos"><i class="fas fa-th-large"></i><span>Projetos</span></a>
+      <a href="../index.html#contato"><span>Contato</span><i class="fas fa-arrow-right"></i></a>
+    </nav>
+  </main>
+
+  <section id="contato" class="contato">
+    <div class="container">
+      <h2 class="section-title">Entre em Contato</h2>
+      <div class="contato-content">
+        <p class="contato-subtitle">Estou disponível para colaborar em projetos de BI, governança de dados, automação e IA aplicada. Vamos conversar!</p>
+        <div class="contato-links">
+          <a href="https://linkedin.com/in/digostts" target="_blank" rel="noopener noreferrer" class="contato-btn"><i class="fab fa-linkedin"></i> LinkedIn</a>
+          <a href="mailto:rodrigobas.1993@gmail.com" class="contato-btn"><i class="fas fa-envelope"></i> E-mail</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer"><p>© 2026 Rodrigo Santos. Todos os direitos reservados.</p></footer>
+</body>
+</html>

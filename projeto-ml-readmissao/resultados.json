@@ -1,0 +1,128 @@
+{
+  "dataset": {
+    "nome": "Diabetes 130-US hospitals for years 1999-2008",
+    "fonte": "UCI Machine Learning Repository",
+    "url": "https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008",
+    "licenca": "CC BY 4.0",
+    "linhas_brutas": 101766,
+    "colunas_brutas": 50,
+    "etapas_filtragem": {
+      "linhas_brutas": 101766,
+      "apos_primeiro_encontro_por_paciente": 71518,
+      "apos_remover_altas_sem_readmissao": 69973
+    },
+    "linhas_analise": 69973,
+    "n_atributos": 24,
+    "distribuicao_alvo": {
+      "nao_readmitido_30d": 63696,
+      "readmitido_30d": 6277,
+      "pct_positivos": 8.97
+    }
+  },
+  "divisao": {
+    "treino": 55978,
+    "teste": 13995,
+    "proporcao_teste": 0.2,
+    "estratificada": true,
+    "seed": 42
+  },
+  "modelos": {
+    "regressao_logistica": {
+      "roc_auc": 0.6477,
+      "acuracia": 0.6693,
+      "precisao": 0.1383,
+      "recall": 0.5139,
+      "f1": 0.218,
+      "matriz_confusao": [
+        [
+          8722,
+          4018
+        ],
+        [
+          610,
+          645
+        ]
+      ]
+    },
+    "random_forest": {
+      "roc_auc": 0.6372,
+      "acuracia": 0.9105,
+      "precisao": 1.0,
+      "recall": 0.0024,
+      "f1": 0.0048,
+      "matriz_confusao": [
+        [
+          12740,
+          0
+        ],
+        [
+          1252,
+          3
+        ]
+      ]
+    }
+  },
+  "melhor_modelo": "regressao_logistica",
+  "importancia_variaveis_top15": [
+    {
+      "variavel": "num__num_lab_procedures",
+      "importancia": 0.0999
+    },
+    {
+      "variavel": "num__num_medications",
+      "importancia": 0.0874
+    },
+    {
+      "variavel": "num__time_in_hospital",
+      "importancia": 0.0648
+    },
+    {
+      "variavel": "num__idade_media",
+      "importancia": 0.0523
+    },
+    {
+      "variavel": "num__number_diagnoses",
+      "importancia": 0.0467
+    },
+    {
+      "variavel": "num__num_procedures",
+      "importancia": 0.0452
+    },
+    {
+      "variavel": "num__insulina_ord",
+      "importancia": 0.0294
+    },
+    {
+      "variavel": "num__uso_servicos_ano_anterior",
+      "importancia": 0.0231
+    },
+    {
+      "variavel": "cat__discharge_disposition_id_1",
+      "importancia": 0.0184
+    },
+    {
+      "variavel": "num__number_inpatient",
+      "importancia": 0.017
+    },
+    {
+      "variavel": "cat__diag_3_grupo_Circulatório",
+      "importancia": 0.0167
+    },
+    {
+      "variavel": "cat__diag_2_grupo_Circulatório",
+      "importancia": 0.0165
+    },
+    {
+      "variavel": "cat__diag_3_grupo_Outro",
+      "importancia": 0.0165
+    },
+    {
+      "variavel": "num__a1c_ord",
+      "importancia": 0.0163
+    },
+    {
+      "variavel": "cat__genero_Female",
+      "importancia": 0.0157
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+ <title id="title">Readmissão Hospitalar em 30 dias</title><desc id="desc">Curvas ROC de dois modelos de classificação avaliados em dados públicos do UCI</desc>
+ <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071d35"/><stop offset="1" stop-color="#075e68"/></linearGradient><linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#203f56"/><stop offset="1" stop-color="#112c43"/></linearGradient></defs>
+ <rect width="1200" height="800" fill="url(#bg)"/><circle cx="1085" cy="80" r="270" fill="#67e6d0" opacity=".08"/>
+ <rect x="64" y="54" width="1072" height="692" rx="28" fill="#081c30" stroke="#7595a8" stroke-opacity=".45"/>
+ <text x="108" y="116" fill="#67e6d0" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="3">MACHINE LEARNING / CLASSIFICAÇÃO</text>
+ <text x="108" y="168" fill="#f4fbff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="39" font-weight="700">Readmissão Hospitalar em 30 dias</text>
+ <text x="108" y="205" fill="#b4cbd8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19">Modelo avaliado somente com dados públicos do UCI Machine Learning Repository</text>
+ <rect x="108" y="246" width="984" height="422" rx="18" fill="url(#panel)" stroke="#7595a8" stroke-opacity=".4"/>
+ <text x="146" y="292" fill="#ecf7fb" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="700">CURVA ROC NO CONJUNTO DE TESTE</text>
+ <g transform="translate(700,278)"><path d="M0 0H24" stroke="#38d9bd" stroke-width="5"/><text x="32" y="5" fill="#d2dfeb" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14">Regressão logística</text></g><g transform="translate(920,278)"><path d="M0 0H24" stroke="#ffd166" stroke-width="5"/><text x="32" y="5" fill="#d2dfeb" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14">Random forest</text></g>
+ <g stroke="#a9c0cd" stroke-opacity=".16"><path d="M300 356H950M300 420H950M300 484H950M300 548H950M300 612H950"/><path d="M300 330V612M430 330V612M560 330V612M690 330V612M820 330V612M950 330V612"/></g>
+ <path d="M300 612 L950 330" stroke="#e07a5f" stroke-width="3" stroke-dasharray="8 7" opacity=".8"/>
+ <path d="M300 612 C420 470, 520 430, 640 405 C760 380, 870 350, 950 330" fill="none" stroke="#38d9bd" stroke-width="5" stroke-linecap="round"/>
+ <path d="M300 612 C430 485, 540 445, 655 418 C770 392, 875 355, 950 330" fill="none" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/>
+ <circle cx="300" cy="612" r="4.5" fill="#38d9bd" stroke="#0b2338" stroke-width="2"/><circle cx="640" cy="405" r="4.5" fill="#38d9bd" stroke="#0b2338" stroke-width="2"/><circle cx="950" cy="330" r="4.5" fill="#ffd166" stroke="#0b2338" stroke-width="2"/>
+ <text x="316" y="352" fill="#90b7c6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13">SENSIBILIDADE</text>
+ <text x="806" y="642" fill="#9fb8c5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14">TAXA DE FALSOS POSITIVOS</text>
+ <path d="M108 690H1092" stroke="#8ba9b5" stroke-opacity=".3"/>
+ <text x="108" y="720" fill="#c1d4dd" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15">ROC AUC 0,6477 (REGRESSÃO LOGÍSTICA)  •  TESTE COM 13.995 REGISTROS  •  DADOS PÚBLICOS CC BY 4.0</text></svg>
