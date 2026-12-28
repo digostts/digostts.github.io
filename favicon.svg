@@ -1,14 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Rodrigo Santos">
-  <defs>
-    <linearGradient id="bg" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#071b36"/>
-      <stop offset=".72" stop-color="#0a3555"/>
-      <stop offset="1" stop-color="#087f7a"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
-  <path d="M15 46V18h11.4c8.2 0 13.1 4.1 13.1 10.8 0 4.2-2.1 7.4-5.9 9.2L41.9 46h-8l-6.9-6.2H22V46h-7Zm7-12.5h4.2c3.8 0 6.1-1.4 6.1-4.1 0-2.5-2.2-4-6.1-4H22v8.1Z" fill="#fff"/>
-  <path d="M43 17h5v29h-5z" fill="#4ee5aa"/>
-  <circle cx="45.5" cy="17" r="3.5" fill="#4ee5aa"/>
-  <circle cx="45.5" cy="46" r="3.5" fill="#36c8d8"/>
+  <rect width="64" height="64" rx="16" fill="#0A1E3C"/>
+  <path fill-rule="evenodd" fill="#FFFFFF" d="M16 48V16h14c7.6 0 13 4.6 13 10.5S37.6 37 30 37h-6v11h-8Zm8-18.8h6.2c2.7 0 4.8-1.2 4.8-2.7s-2.1-2.7-4.8-2.7H24v5.4Z"/>
+  <path fill="#4EE5AA" d="M30 37h9l10 11h-9z"/>
 </svg>

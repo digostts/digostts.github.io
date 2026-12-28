@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <link rel="shortcut icon" href="../../favicon.svg">
   <link rel="stylesheet" href="../../css/style.css?v=rs-catalogo-20261228">
-  <link rel="stylesheet" href="../rs.css?v=rs-catalogo-20261228">
+  <link rel="stylesheet" href="../rs.css?v=menu-lateral-20261228">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="project-page rs-page">
@@ -21,7 +21,7 @@
           <li><a href="../../index.html#sobre">Sobre</a></li>
           <li><a href="../../index.html#skills">Habilidades</a></li>
           <li><a href="../../index.html#experiencia">Experiência</a></li>
-          <li><a href="../../rs-solucoes/">RS Soluções</a></li>
+          <li><a href="../../rs-solucoes/" class="active" aria-current="page">RS Soluções</a></li>
           <li><a href="../../index.html#projetos">Projetos</a></li>
           <li><a href="../../rs-solucoes/#contato">Contato</a></li>
         </ul>
@@ -31,7 +31,7 @@
   </header>
 
   <main>
-    <section class="rs-hero rs-app-hero">
+    <section class="rs-hero rs-app-hero" id="inicio">
       <div class="rs-wrap">
         <div class="rs-hero-grid">
           <div>
@@ -165,6 +165,16 @@
       </div>
     </section>
   </main>
+
+  <nav class="rs-side-menu" aria-label="Navegação da RS Soluções">
+    <a href="../" class="rs-side-item"><i class="fas fa-building"></i><span>RS Soluções</span></a>
+    <a href="/rs-solucoes/#sobre" class="rs-side-item"><i class="fas fa-circle-info"></i><span>Sobre</span></a>
+    <a href="/rs-solucoes/#frentes" class="rs-side-item"><i class="fas fa-layer-group"></i><span>Frentes</span></a>
+    <a href="/rs-solucoes/#servicos" class="rs-side-item"><i class="fas fa-briefcase"></i><span>Serviços</span></a>
+    <a href="/rs-solucoes/#catalogo" class="rs-side-item"><i class="fas fa-mobile-screen"></i><span>Catálogo</span></a>
+    <a href="#inicio" class="rs-side-item rs-side-highlight"><i class="fas fa-wallet"></i><span>Realume</span></a>
+    <a href="/rs-solucoes/#contato" class="rs-side-item"><i class="fas fa-envelope"></i><span>Contato</span></a>
+  </nav>
 
   <footer class="footer"><div class="container"><p>&copy; 2026 RS Soluções | Salvador, Bahia</p><p>Realume, o primeiro produto da RS Soluções.</p></div></footer>
 

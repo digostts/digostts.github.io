@@ -100,13 +100,26 @@ if (experienceSection) {
   title.parentElement.insertBefore(actionRow, title.nextSibling);
   actionRow.append(tabs);
 
+  const actions = document.createElement('div');
+  actions.className = 'experience-actions';
+
   const resumeButton = experienceSection.querySelector('#btnCurriculo');
   if (resumeButton) {
     resumeButton.className = 'experience-download';
     resumeButton.innerHTML = '<i class="fas fa-file-pdf"></i><span>Baixar currículo PDF</span>';
     resumeButton.setAttribute('aria-label', 'Baixar currículo em PDF');
-    actionRow.append(resumeButton);
+    actions.append(resumeButton);
   }
+
+  const lattesButton = document.createElement('a');
+  lattesButton.className = 'experience-download';
+  lattesButton.href = 'https://busca-cv-lattes.cnpq.br/curriculo/9150880421330002';
+  lattesButton.target = '_blank';
+  lattesButton.rel = 'noopener noreferrer';
+  lattesButton.innerHTML = '<i class="fas fa-graduation-cap"></i><span>Currículo Lattes</span>';
+  lattesButton.setAttribute('aria-label', 'Abrir currículo Lattes em nova aba');
+  actions.append(lattesButton);
+  actionRow.append(actions);
 
   columns.forEach((column, index) => {
     const tab = document.createElement('button');
@@ -146,27 +159,6 @@ if (experienceSection) {
     const overview = document.createElement('article');
     overview.className = 'experience-card experience-overview';
     overview.innerHTML = '<h4>Experiência consolidada</h4><p>Atuação em empresas dos setores público e privado, transformando dados em soluções analíticas para gestão, monitoramento e tomada de decisão.</p><ul class="experience-list"><li>4+ anos de experiência em Business Intelligence</li><li>50+ dashboards interativos desenvolvidos em Qlik Sense e Power BI</li><li>200+ relatórios analíticos entregues para áreas de negócio</li><li>10+ projetos de BI implementados de ponta a ponta</li></ul>';
-    const rsCard = document.createElement('article');
-    rsCard.className = 'experience-card rs-experience-card';
-    rsCard.setAttribute('role', 'link');
-    rsCard.tabIndex = 0;
-    rsCard.setAttribute('aria-label', 'Conhecer a RS Soluções, empresa de Rodrigo Santos');
-    rsCard.innerHTML = '<span class="rs-card-eyebrow">Empresa própria</span>'
-      + '<h4>RS Soluções</h4>'
-      + '<p class="rs-card-tagline">Menos trabalho manual. Mais inteligência para gerir.</p>'
-      + '<p>Sou fundador e CEO da RS Soluções, empresa que criei em junho de 2026, em Salvador, Bahia.</p>'
-      + '<p>A RS Soluções gerencia soluções em quatro frentes, reunindo em um só negócio a experiência que construí com dados, tecnologia e automação.</p>'
-      + '<ul class="rs-card-fronts">'
-      + '<li><strong>Dashboards</strong><span>Painéis e indicadores para decidir com dados</span></li>'
-      + '<li><strong>Predições</strong><span>Machine learning e previsão para antecipar cenários</span></li>'
-      + '<li><strong>Aplicativos</strong><span>Softwares e aplicativos sob medida, como o Realume</span></li>'
-      + '<li><strong>Automações</strong><span>Rotinas e processos automatizados, sem trabalho manual</span></li>'
-      + '</ul>'
-      + '<span class="rs-card-cta">Conhecer a empresa <i class="fas fa-arrow-right"></i></span>';
-    const goToRs = () => { window.location.href = 'rs-solucoes/'; };
-    rsCard.addEventListener('click', goToRs);
-    rsCard.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); goToRs(); } });
-    grid.append(rsCard);
 
     grid.append(overview);
 
