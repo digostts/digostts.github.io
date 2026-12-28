@@ -13,6 +13,8 @@ navMenu?.querySelectorAll('a').forEach(link => link.addEventListener('click', ()
 }));
 
 const id = new URLSearchParams(location.search).get('id');
+const legacyRedirects = { realume: 'rs-solucoes/realume/' };
+if (id && legacyRedirects[id]) { window.location.replace(legacyRedirects[id]); }
 const index = projects.findIndex(project => project[0] === id);
 const selectedIndex = index >= 0 ? index : 0;
 const p = projects[selectedIndex];
@@ -237,39 +239,6 @@ const caseDetails = {
       'Publicar novos cases com resultados de projetos.'
     ],
     disclaimer: 'Acompanhe a RS Soluções no Instagram (instagram.com/rssolucoes.dados) e no LinkedIn (linkedin.com/company/rs-solucoes-dados).'
-  },
-  'realume': {
-    status: 'Em lançamento · Teste fechado na Google Play',
-    dataBadge: 'Aplicativo Android',
-    overviewHeading: 'Clareza para enxergar o seu dinheiro',
-    imageCaption: 'Representação ilustrativa da tela inicial do Realume, com saldo do mês, receitas, despesas e fatura do cartão. A imagem é uma ilustração conceitual, sem valores reais.',
-    overview: 'O Realume é um aplicativo Android de controle financeiro pessoal desenvolvido pela RS Soluções, o primeiro produto próprio da empresa. O nome junta real, a moeda, com lume, luz: clareza para enxergar o dinheiro e cuidar dele em dia. O app reúne em um só lugar o painel do mês com saldo, receitas e despesas, o registro de lançamentos e o controle de cartões de crédito e faturas. Funciona no aparelho, com uso local gratuito, e oferece recursos online no plano Premium.',
-    goal: 'Dar ao usuário uma visão clara e atualizada do próprio dinheiro: quanto entrou, quanto saiu, o que está pendente e quanto a fatura do cartão vai cobrar, sem depender de planilhas atualizadas na mão.',
-    kpis: [['1', 'painel mensal completo'], ['100%', 'uso local gratuito'], ['Premium', 'backup online e exportações']],
-    indicators: [
-      'Painel mensal com receitas, despesas, saldo de hoje e pendências do mês.',
-      'Lançamentos de receitas, despesas e transferências entre contas, organizados por categorias e pastas.',
-      'Cartões de crédito com limite, dia de fechamento e vencimento, e faturas acompanhadas mês a mês.',
-      'Orçamento por categoria com alertas, meta de reserva e a leitura de quanto sobrou no mês.'
-    ],
-    flow: [
-      'Cadastro das contas, dos cartões e das categorias pelo próprio usuário.',
-      'Registro dos lançamentos de receitas e despesas ao longo do mês.',
-      'Acompanhamento do painel: saldo, pendências e fatura do cartão em formação.',
-      'Fechamento do mês com a leitura do que foi economizado e do que ficou pendente.'
-    ],
-    challenges: 'O maior cuidado técnico é a fidelidade dos cálculos: saldo acumulado até o fim do mês exibido, fatura do cartão aparecendo uma única vez no mês do vencimento e lançamentos pagos antecipadamente entrando no mês do pagamento. Cada regra foi conferida contra o comportamento esperado antes de virar versão pública de teste.',
-    insights: 'Construir o Realume mostrou que controle financeiro pessoal depende menos de gráficos sofisticados e mais de regras de data e de fatura corretas. O projeto também virou o primeiro ciclo completo de produto da RS Soluções: desenvolvimento, testes com usuários reais e preparação para publicação em loja.',
-    technologies: ['Android', 'HTML, CSS e JavaScript na interface do aplicativo', 'Dados locais no aparelho, com funcionamento offline', 'Backup e sincronização online no plano Premium', 'Google Play: teste fechado em andamento'],
-    deliverables: ['Aplicativo Android de controle financeiro pessoal', 'Painel mensal com saldo, receitas, despesas e pendências', 'Controle de cartões de crédito e faturas', 'Orçamento por categoria, meta de reserva e busca global', 'Backup online, notificações e exportações no plano Premium'],
-    dataDescription: 'Os dados financeiros são do próprio usuário e ficam no aparelho no uso local. No plano Premium, o backup online guarda uma cópia sincronizada vinculada à conta do usuário, que só acessa os próprios dados. Nenhum dado financeiro real é exibido neste portfólio.',
-    limitations: 'O aplicativo está em fase de lançamento: hoje ele roda em teste fechado na Google Play, com um grupo de testadores, antes da publicação aberta. O uso local é gratuito e completo; backup e sincronização online, notificações e exportações avançadas fazem parte do plano Premium.',
-    nextSteps: [
-      'Concluir o período de teste fechado na Google Play.',
-      'Publicar a versão aberta na Google Play.',
-      'Evoluir relatórios e exportações a partir do uso dos testadores.'
-    ],
-    disclaimer: 'Aviso: o Realume está em teste fechado na Google Play. A página pública do aplicativo será divulgada aqui quando a versão aberta for publicada.'
   },
 };
 

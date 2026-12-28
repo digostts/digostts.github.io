@@ -809,7 +809,7 @@ section {
 .experience-card-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-auto-rows: minmax(360px, auto);
+    grid-auto-rows: 1fr;
     align-items: stretch;
     gap: 1rem;
     margin-top: 1rem;
@@ -820,11 +820,13 @@ section {
     background: #fff;
     border: 1px solid rgba(0,0,0,.06);
     border-radius: 14px;
-    padding: 1.15rem;
+    padding: 1.4rem;
     box-shadow: var(--shadow-sm);
-    height: 480px;
-    min-height: 480px;
-    overflow: hidden;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
 }
 
 .experience-card-grid .experience-card {
@@ -845,7 +847,7 @@ section {
 .academia-container {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-auto-rows: minmax(360px, auto);
+    grid-auto-rows: 1fr;
     align-items: stretch;
     gap: 1rem;
 }
@@ -856,7 +858,7 @@ section {
 
 .experiencia .academia-section {
     margin: 0;
-    padding: 1.15rem;
+    padding: 1.4rem;
 }
 
 .experiencia-wrapper {
@@ -2230,4 +2232,40 @@ body {
     transform: translateY(-2px);
     box-shadow: 0 14px 28px rgba(0, 152, 69, .24);
     color: #fff;
+}
+
+/* ===== EXPERIÊNCIA: HARMONIZAÇÃO DAS ABAS (sem cortes) ===== */
+.experiencia .experience-card h4,
+.experiencia .academia-section h3 {
+    font-size: 1.12rem;
+    line-height: 1.3;
+    margin-bottom: .9rem;
+}
+
+.experiencia .experience-card .experience-list li,
+.experiencia .academia-section .experience-list li {
+    padding-top: .45rem;
+    padding-bottom: .45rem;
+    line-height: 1.55;
+}
+
+.experiencia .experience-card .experience-list li i,
+.experiencia .academia-section .experience-list li i {
+    top: .5rem;
+}
+
+.experiencia .academia-section .lattes-btn {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+.experiencia .academia-section .experience-list {
+    margin-bottom: 1rem;
+}
+
+@media (max-width: 768px) {
+    .experience-card-grid,
+    .experiencia .academia-container {
+        grid-auto-rows: auto;
+    }
 }
